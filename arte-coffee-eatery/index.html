@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu Digital — ARTE COFFEE &amp; EATERY (Klojen)</title>
+  <meta name="description" content="Lihat daftar menu digital, kisaran harga, jam buka, dan rute Google Maps ARTE COFFEE &amp; EATERY di Klojen, Malang." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "name": "ARTE COFFEE & EATERY", "address": {"@type": "PostalAddress", "streetAddress": "Jl. Semeru No.80, Oro-oro Dowo, Kec. Klojen, Kota Malang, Jawa Timur 65119", "addressLocality": "Klojen", "addressRegion": "Jawa Timur", "addressCountry": "ID"}, "telephone": "082132999938", "priceRange": "Rp 30–85 rb", "geo": {"@type": "GeoCoordinates", "latitude": -7.972556, "longitude": 112.622708}, "aggregateRating": {"@type": "AggregateRating", "ratingValue": 4.7, "reviewCount": 622}}</script>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --ink: #1E1814;
+      --muted: #6E6259;
+      --border: #EAE2D6;
+      --accent: #B84A24;
+      --accent-soft: #FDF1EB;
+      --sage: #16654B;
+      --sage-soft: #E9F6F0;
+      --gold: #C47F17;
+      --gold-soft: #FFF7E6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #F1ECE4;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    .shell {
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg);
+      box-shadow: 0 12px 48px rgba(30,24,20,0.10);
+      padding-bottom: 104px;
+      position: relative;
+    }
+    .demo-banner {
+      background: #1E1814;
+      color: #F6EFE6;
+      font-size: 11.5px;
+      line-height: 1.45;
+      padding: 9px 16px;
+      text-align: center;
+    }
+    .demo-banner strong { color: #F7C588; }
+    .hero {
+      position: relative;
+      height: 210px;
+      background: linear-gradient(135deg, #2D211B 0%, #6A3724 55%, #1E1814 100%);
+      overflow: hidden;
+    }
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.76);
+    }
+    .hero-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(30,24,20,0.18) 0%, rgba(30,24,20,0.82) 100%);
+    }
+    .hero-content {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 16px;
+      color: #FFF;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .pill-star { background: rgba(255,247,230,0.95); color: #8A5608; margin-bottom: 8px; }
+    h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 25px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .hero-sub { font-size: 12.5px; color: rgba(255,255,255,0.88); }
+
+    .info-card {
+      background: var(--surface);
+      margin: -10px 14px 14px;
+      border-radius: 16px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 6px 20px rgba(30,24,20,0.05);
+    }
+    .info-row { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-bottom: 6px; }
+    .info-row strong { color: var(--ink); }
+    .vibes { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+    .vibe-tag {
+      font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+      background: var(--sage-soft); color: var(--sage);
+    }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .act-btn {
+      flex: 1 1 0; min-width: 0; text-align: center; text-decoration: none;
+      padding: 9px 8px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--border); color: var(--ink); background: #FAF7F2;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      transition: transform 0.12s ease;
+    }
+    .act-btn:active { transform: scale(0.98); }
+    .act-primary { background: var(--accent); color: #FFF; border-color: var(--accent); }
+    .act-wa { background: var(--sage-soft); color: var(--sage); border-color: #BFE6D6; }
+
+    .sticky-controls {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(250,247,242,0.95);
+      backdrop-filter: blur(8px);
+      padding: 10px 14px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .search-box {
+      width: 100%; padding: 10px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-family: inherit; font-size: 13.5px; color: var(--ink);
+      margin-bottom: 10px; outline: none;
+    }
+    .search-box:focus { border-color: var(--accent); }
+    .cat-tabs {
+      display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .cat-tabs::-webkit-scrollbar { display: none; }
+    .cat-tab {
+      flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface);
+      color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 600;
+      padding: 7px 13px; border-radius: 999px; cursor: pointer;
+    }
+    .cat-tab.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
+
+    .menu-list { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .sec-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 17px; color: var(--ink); margin: 8px 2px 2px;
+    }
+    .item-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 13px 14px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    }
+    .item-info { flex: 1; min-width: 0; }
+    .item-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; }
+    .item-name { font-weight: 700; font-size: 14.5px; color: var(--ink); }
+    .item-badge {
+      font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .item-desc { font-size: 12px; color: var(--muted); line-height: 1.45; margin-bottom: 8px; }
+    .item-price { font-weight: 700; font-size: 14px; color: var(--accent); }
+
+    .qty-ctrl { display: flex; align-items: center; gap: 6px; flex-shrink: 0; align-self: center; }
+    .btn-add {
+      border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent);
+      font-family: inherit; font-size: 12px; font-weight: 700;
+      padding: 7px 12px; border-radius: 10px; cursor: pointer;
+    }
+    .btn-qty {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
+      background: #FAF7F2; font-weight: 700; font-size: 15px; color: var(--ink); cursor: pointer;
+    }
+    .btn-qty.plus { background: var(--accent); color: #FFF; border-color: var(--accent); }
+    .qty-num { min-width: 18px; text-align: center; font-weight: 700; font-size: 13px; }
+
+    .review-card {
+      margin: 16px 14px 8px; padding: 16px; border-radius: 16px;
+      background: linear-gradient(135deg, #FFF7E6 0%, #FDF1EB 100%);
+      border: 1px solid #F1DEC2; text-align: center;
+    }
+    .review-card h3 { font-family: 'Fraunces', Georgia, serif; font-size: 17px; margin-bottom: 5px; }
+    .review-card p { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+    .review-cta {
+      display: inline-block; text-decoration: none; background: var(--ink); color: #FFF;
+      padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 700;
+    }
+
+    .cart-bar {
+      position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px;
+      width: calc(100% - 28px); max-width: 452px;
+      background: var(--ink); color: #FFF; border-radius: 16px;
+      padding: 12px 16px; display: none; justify-content: space-between; align-items: center;
+      box-shadow: 0 10px 30px rgba(30,24,20,0.32); z-index: 30; cursor: pointer;
+    }
+    .cart-bar.show { display: flex; }
+    .cart-meta { font-size: 12px; color: #D8CEC2; }
+    .cart-total { font-size: 15px; font-weight: 700; }
+    .cart-go {
+      background: #25D366; color: #0B2E19; font-weight: 800; font-size: 12.5px;
+      padding: 8px 14px; border-radius: 10px; border: none; cursor: pointer; font-family: inherit;
+    }
+
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(30,24,20,0.55);
+      display: none; align-items: flex-end; justify-content: center; z-index: 40;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 480px; background: var(--surface);
+      border-radius: 20px 20px 0 0; padding: 20px 18px 24px;
+      max-height: 85vh; overflow-y: auto;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-head h3 { font-family: 'Fraunces', Georgia, serif; font-size: 19px; }
+    .modal-close { background: none; border: none; font-size: 24px; cursor: pointer; color: var(--muted); }
+    .summary-list { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 10px 0; margin-bottom: 12px; font-size: 13px; }
+    .summary-row { display: flex; justify-content: space-between; padding: 4px 0; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--muted); }
+    .field input, .field select {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      font-family: inherit; font-size: 13.5px;
+    }
+    .wa-submit {
+      width: 100%; padding: 13px; border-radius: 12px; border: none;
+      background: #16654B; color: #FFF; font-family: inherit; font-size: 14px; font-weight: 700;
+      cursor: pointer; margin-top: 6px;
+    }
+    .footer { text-align: center; padding: 18px 14px 6px; font-size: 11.5px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="demo-banner"><strong>Preview Menu Digital QR</strong> — Contoh khusus untuk ARTE COFFEE &amp; EATERY. Daftar menu, harga &amp; foto asli disesuaikan 100% dalam 1 hari.</div>
+    <header class="hero">
+      <img class="hero-img" src="https://lh3.googleusercontent.com/grass-cs/AABkmLc-uK__WuL74bjKinJXa1JceHDCSdTwDiKrZalNRLvNoR0u6lW3MLCdkcyHUjmPELOh4yCCjqtmMLWL5NvuC_YM_nPs2hVISEmb72yUPQZdRznoLcXzL60UB8bMgzUVqXU1HvkBinjehXdN=w480-h320-k-no" alt="ARTE COFFEE &amp; EATERY" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+      <div class="hero-grad"></div>
+      <div class="hero-content">
+        <span class="pill pill-star">★ 4.7 (622 ulasan)</span>
+        <h1>ARTE COFFEE &amp; EATERY</h1>
+        <div class="hero-sub">Cafe 24 Jam · Klojen, Malang</div>
+      </div>
+    </header>
+
+    <section class="info-card">
+      <div class="info-row"><strong>Alamat:</strong> Jl. Semeru No.80, Oro-oro Dowo, Kec. Klojen, Kota Malang, Jawa Timur 65119</div>
+      <div class="info-row"><strong>Jam Buka:</strong> Buka 24 Jam</div>
+      <div class="vibes"><span class="vibe-tag">24 Jam</span><span class="vibe-tag">WFC</span><span class="vibe-tag">Live Music</span><span class="vibe-tag">Hemat / Mahasiswa</span><span class="vibe-tag">Aesthetic / Hidden Gem</span></div>
+      <div class="actions">
+        <a class="act-btn act-primary" href="https://www.google.com/maps/place/ARTE+COFFEE+%26+EATERY/data=!4m7!3m6!1s0x2dd629d63602152b:0x14b22dd761530e34!8m2!3d-7.972556!4d112.622708!16s%2Fg%2F11njhmf9pz!19sChIJKxUCNtYp1i0RNA5TYdctshQ" target="_blank" rel="noopener noreferrer">Rute Maps</a>
+        <a class="act-btn act-wa" href="https://wa.me/6282132999938" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="act-btn" href="https://www.instagram.com/artecoffeeeatery/" target="_blank" rel="noopener noreferrer" title="@artecoffeeeatery">Instagram</a>
+      </div>
+    </section>
+
+    <div class="sticky-controls">
+      <input id="menuSearch" class="search-box" type="search" placeholder="Cari kopi, matcha, makanan, snack..." />
+      <div class="cat-tabs" id="catTabs"></div>
+    </div>
+
+    <main class="menu-list" id="menuList"></main>
+
+    <section class="review-card">
+      <h3>Suka suasana &amp; menu kami?</h3>
+      <p>Ulasan bintang 5 kamu sangat berarti membantu pelanggan baru menemukan ARTE COFFEE &amp; EATERY di Google Maps.</p>
+      <a class="review-cta" href="https://www.google.com/maps/place/ARTE+COFFEE+%26+EATERY/data=!4m7!3m6!1s0x2dd629d63602152b:0x14b22dd761530e34!8m2!3d-7.972556!4d112.622708!16s%2Fg%2F11njhmf9pz!19sChIJKxUCNtYp1i0RNA5TYdctshQ" target="_blank" rel="noopener noreferrer">★ Beri Ulasan di Google Maps</a>
+    </section>
+
+    <footer class="footer">
+      Menu Digital Resmi · ARTE COFFEE &amp; EATERY · Klojen, Malang
+    </footer>
+  </div>
+
+  <div class="cart-bar" id="cartBar" role="button" tabindex="0">
+    <div>
+      <div class="cart-meta" id="cartCount">0 item dipilih</div>
+      <div class="cart-total" id="cartTotal">Rp 0</div>
+    </div>
+    <button class="cart-go" type="button">Pesan / Reservasi WA →</button>
+  </div>
+
+  <div class="modal-bg" id="orderModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Kirim Pesanan ke WhatsApp</h3>
+        <button class="modal-close" id="btnCloseModal" type="button" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="summary-list" id="summaryList"></div>
+      <div class="field">
+        <label for="custName">Nama Kamu</label>
+        <input id="custName" type="text" placeholder="Contoh: Dimas" />
+      </div>
+      <div class="field">
+        <label for="orderType">Tipe Pesanan</label>
+        <select id="orderType">
+          <option value="Dine-in">Dine-in (Makan di Tempat)</option>
+          <option value="Takeaway">Takeaway (Ambil Sendiri)</option>
+          <option value="Reservasi Meja">Reservasi Meja</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="custNote">Nomor Meja / Jam Kedatangan / Catatan</label>
+        <input id="custNote" type="text" placeholder="Contoh: Meja 4 / Less sugar" />
+      </div>
+      <button class="wa-submit" id="btnSendWa" type="button">Kirim via WhatsApp Sekarang</button>
+    </div>
+  </div>
+
+  <script>
+    const CAFE_NAME = "ARTE COFFEE & EATERY";
+    const WA_NUMBER = "6282132999938";
+    const MENU = [{"name": "Dirty Latte -86°C", "cat": "Kopi & Espresso", "price": 35000, "desc": "Menu andalan favorit pengunjung ARTE COFFEE & EATERY.", "badge": "Favorit"}, {"name": "Kopi Susu Aren", "cat": "Kopi & Espresso", "price": 35000, "desc": "Menu andalan favorit pengunjung ARTE COFFEE & EATERY.", "badge": "Favorit"}, {"name": "Rice Bowl", "cat": "Makanan Utama", "price": 57000, "desc": "Menu andalan favorit pengunjung ARTE COFFEE & EATERY.", "badge": "Favorit"}, {"name": "Pastry", "cat": "Snack & Pastry", "price": 34000, "desc": "Menu andalan favorit pengunjung ARTE COFFEE & EATERY.", "badge": "Favorit"}, {"name": "Kopi Susu Gula Aren", "cat": "Kopi & Espresso", "price": 33000, "desc": "Espresso house blend, susu segar, dan gula aren organik.", "badge": "Best Seller"}, {"name": "Iced Americano", "cat": "Kopi & Espresso", "price": 31000, "desc": "Double shot arabika pilihan, segar dan clean finish.", "badge": ""}, {"name": "Caramel Macchiato", "cat": "Kopi & Espresso", "price": 38000, "desc": "Perpaduan espresso, susu creamy, dan saus karamel.", "badge": ""}, {"name": "Matcha Latte Premium", "cat": "Non-Kopi", "price": 37000, "desc": "Bubuk matcha Jepang autentik dengan susu pilihan (hot/ice).", "badge": "Favorit"}, {"name": "Signature Dark Chocolate", "cat": "Non-Kopi", "price": 36000, "desc": "Cokelat pekat creamy, cocok untuk teman nongkrong & WFC.", "badge": ""}, {"name": "Lychee Tea Fresh", "cat": "Non-Kopi", "price": 32000, "desc": "Teh seduh wangi dengan buah leci utuh yang menyegarkan.", "badge": ""}, {"name": "Nasi Goreng Spesial", "cat": "Makanan Utama", "price": 57000, "desc": "Nasi goreng bumbu rempah dengan telur mata sapi & kerupuk.", "badge": ""}, {"name": "Spaghetti Carbonara", "cat": "Makanan Utama", "price": 72000, "desc": "Pasta al dente dengan saus krim gurih, smoked beef & keju.", "badge": ""}];
+
+    const cart = new Map();
+    let activeCat = 'Semua';
+    let query = '';
+
+    const fmtRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+    const cats = ['Semua', ...new Set(MENU.map(m => m.cat))];
+    const catTabsEl = document.getElementById('catTabs');
+    const menuListEl = document.getElementById('menuList');
+
+    function renderTabs() {
+      catTabsEl.innerHTML = cats.map(c =>
+        `<button class="cat-tab ${c === activeCat ? 'active' : ''}" data-cat="${esc(c)}" type="button">${esc(c)}</button>`
+      ).join('');
+      catTabsEl.querySelectorAll('.cat-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          renderTabs();
+          renderMenu();
+        });
+      });
+    }
+
+    function renderMenu() {
+      const q = query.trim().toLowerCase();
+      const filtered = MENU.filter(item => {
+        if (activeCat !== 'Semua' && item.cat !== activeCat) return false;
+        if (q && !`${item.name} ${item.desc} ${item.cat}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (!filtered.length) {
+        menuListEl.innerHTML = '<div style="text-align:center;padding:32px;color:#6E6259;font-size:13px;">Menu tidak ditemukan. Coba kata kunci lain.</div>';
+        return;
+      }
+      const grouped = new Map();
+      for (const it of filtered) {
+        if (!grouped.has(it.cat)) grouped.set(it.cat, []);
+        grouped.get(it.cat).push(it);
+      }
+      let out = '';
+      for (const [cat, list] of grouped.entries()) {
+        out += `<h2 class="sec-title">${esc(cat)}</h2>`;
+        for (const it of list) {
+          const qty = cart.get(it.name) || 0;
+          const ctrl = qty === 0
+            ? `<button class="btn-add" data-add="${esc(it.name)}" type="button">+ Pilih</button>`
+            : `<button class="btn-qty" data-dec="${esc(it.name)}" type="button">−</button><span class="qty-num">${qty}</span><button class="btn-qty plus" data-add="${esc(it.name)}" type="button">+</button>`;
+          out += `
+            <article class="item-card">
+              <div class="item-info">
+                <div class="item-top">
+                  <span class="item-name">${esc(it.name)}</span>
+                  ${it.badge ? `<span class="item-badge">${esc(it.badge)}</span>` : ''}
+                </div>
+                <div class="item-desc">${esc(it.desc)}</div>
+                <div class="item-price">${fmtRp(it.price)}</div>
+              </div>
+              <div class="qty-ctrl">${ctrl}</div>
+            </article>
+          `;
+        }
+      }
+      menuListEl.innerHTML = out;
+      menuListEl.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => updateCart(b.dataset.add, 1)));
+      menuListEl.querySelectorAll('[data-dec]').forEach(b => b.addEventListener('click', () => updateCart(b.dataset.dec, -1)));
+    }
+
+    function updateCart(name, delta) {
+      const next = (cart.get(name) || 0) + delta;
+      if (next <= 0) cart.delete(name);
+      else cart.set(name, next);
+      renderMenu();
+      renderCartBar();
+    }
+
+    function renderCartBar() {
+      let count = 0, total = 0;
+      for (const [name, qty] of cart.entries()) {
+        const item = MENU.find(m => m.name === name);
+        if (item) { count += qty; total += item.price * qty; }
+      }
+      document.getElementById('cartCount').textContent = `${count} item dipilih`;
+      document.getElementById('cartTotal').textContent = fmtRp(total);
+      document.getElementById('cartBar').classList.toggle('show', count > 0);
+    }
+
+    function openOrderModal() {
+      let total = 0;
+      const rows = [];
+      for (const [name, qty] of cart.entries()) {
+        const item = MENU.find(m => m.name === name);
+        if (!item) continue;
+        const sub = item.price * qty;
+        total += sub;
+        rows.push(`<div class="summary-row"><span>${qty}x ${esc(name)}</span><strong>${fmtRp(sub)}</strong></div>`);
+      }
+      rows.push(`<div class="summary-row" style="margin-top:8px;padding-top:8px;border-top:1px dashed #EAE2D6;"><strong>Estimasi Total</strong><strong style="color:#B84A24">${fmtRp(total)}</strong></div>`);
+      document.getElementById('summaryList').innerHTML = rows.join('');
+      document.getElementById('orderModal').classList.add('open');
+    }
+
+    document.getElementById('menuSearch').addEventListener('input', (e) => {
+      query = e.target.value;
+      renderMenu();
+    });
+    document.getElementById('cartBar').addEventListener('click', openOrderModal);
+    document.getElementById('btnCloseModal').addEventListener('click', () => document.getElementById('orderModal').classList.remove('open'));
+    document.getElementById('orderModal').addEventListener('click', (e) => {
+      if (e.target.id === 'orderModal') e.target.classList.remove('open');
+    });
+    document.getElementById('btnSendWa').addEventListener('click', () => {
+      const cust = document.getElementById('custName').value.trim() || 'Pelanggan';
+      const typ = document.getElementById('orderType').value;
+      const note = document.getElementById('custNote').value.trim();
+      let total = 0;
+      const lines = [`Halo ${CAFE_NAME}, saya mau pesan/reservasi:`, `Nama: ${cust}`, `Tipe: ${typ}`];
+      if (note) lines.push(`Catatan: ${note}`);
+      lines.push('', 'Pesanan:');
+      for (const [name, qty] of cart.entries()) {
+        const item = MENU.find(m => m.name === name);
+        if (!item) continue;
+        const sub = item.price * qty;
+        total += sub;
+        lines.push(`- ${qty}x ${name} (${fmtRp(sub)})`);
+      }
+      lines.push('', `Estimasi Total: ${fmtRp(total)}`);
+      const text = encodeURIComponent(lines.join('\n'));
+      const url = WA_NUMBER ? `https://wa.me/${WA_NUMBER}?text=${text}` : `https://wa.me/?text=${text}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    renderTabs();
+    renderMenu();
+  </script>
+</body>
+</html>
