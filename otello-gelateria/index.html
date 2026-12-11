@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Menu Digital — Otello Gelateria (Kedungkandang)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B84A24'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' fill='white'%3E%E2%98%95%3C/text%3E%3C/svg%3E" />
   <meta name="description" content="Lihat daftar menu digital, kisaran harga, jam buka, dan rute Google Maps Otello Gelateria di Kedungkandang, Malang." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,6 +136,18 @@
       margin-bottom: 10px; outline: none;
     }
     .search-box:focus { border-color: var(--accent); }
+    .quick-filters {
+      display: flex; gap: 6px; margin-bottom: 9px; flex-wrap: wrap; align-items: center;
+    }
+    .qf-pill {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      font-family: inherit; font-size: 11.5px; font-weight: 700;
+      padding: 5px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .qf-pill.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .menu-stats {
+      margin-left: auto; font-size: 11px; font-weight: 700; color: var(--muted);
+    }
     .cat-tabs {
       display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px;
       scrollbar-width: none;
@@ -142,16 +155,22 @@
     .cat-tabs::-webkit-scrollbar { display: none; }
     .cat-tab {
       flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface);
-      color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 600;
-      padding: 7px 13px; border-radius: 999px; cursor: pointer;
+      color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px; cursor: pointer;
     }
+    .cat-tab .cnt { opacity: 0.72; font-size: 11px; margin-left: 3px; }
     .cat-tab.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
 
     .menu-list { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin: 10px 2px 2px; border-bottom: 1px dashed var(--border); padding-bottom: 4px;
+    }
     .sec-title {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: 17px; color: var(--ink); margin: 8px 2px 2px;
+      font-size: 17px; color: var(--ink);
     }
+    .sec-cnt { font-size: 11.5px; font-weight: 600; color: var(--muted); }
     .item-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 14px; padding: 13px 14px;
@@ -159,12 +178,16 @@
     }
     .item-info { flex: 1; min-width: 0; }
     .item-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; }
-    .item-name { font-weight: 700; font-size: 14.5px; color: var(--ink); }
+    .item-name { font-weight: 700; font-size: 14px; color: var(--ink); }
     .item-badge {
       font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
       background: var(--accent-soft); color: var(--accent);
     }
-    .item-desc { font-size: 12px; color: var(--muted); line-height: 1.45; margin-bottom: 8px; }
+    .item-var {
+      font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px;
+      background: #F3EDE4; color: #5C5047;
+    }
+    .item-desc { font-size: 12px; color: var(--muted); line-height: 1.45; margin-bottom: 7px; }
     .item-price { font-weight: 700; font-size: 14px; color: var(--accent); }
 
     .qty-ctrl { display: flex; align-items: center; gap: 6px; flex-shrink: 0; align-self: center; }
@@ -262,6 +285,11 @@
 
     <div class="sticky-controls">
       <input id="menuSearch" class="search-box" type="search" placeholder="Cari kopi, matcha, makanan, snack..." />
+      <div class="quick-filters">
+        <button class="qf-pill" id="qfBest" type="button">🔥 Best Seller</button>
+        <button class="qf-pill" id="qfBudget" type="button">💰 ≤ Rp 35rb</button>
+        <span class="menu-stats" id="menuStats"></span>
+      </div>
       <div class="cat-tabs" id="catTabs"></div>
     </div>
 
@@ -274,7 +302,8 @@
     </section>
 
     <footer class="footer">
-      Menu Digital Resmi · Otello Gelateria · Kedungkandang, Malang
+      Menu Digital Resmi · Otello Gelateria · Kedungkandang, Malang<br>
+      <span style="opacity:.82">Harga referensi publik — dapat disesuaikan sewaktu-waktu mengikuti daftar menu kasir.</span>
     </footer>
   </div>
 
@@ -316,22 +345,27 @@
   <script>
     const CAFE_NAME = "Otello Gelateria";
     const WA_NUMBER = "6281703073770";
-    const MENU = [{"name": "Single Scoop Artisan Gelato", "cat": "Gelato & Sorbet", "price": 25000, "desc": "Pilihan rasa autentik Italia: Pistachio, Dark Choco, Stracciatella, atau Matcha.", "badge": "Best Seller"}, {"name": "Double Scoop Cup / Waffle Cone", "cat": "Gelato & Sorbet", "price": 32000, "desc": "Kombinasi 2 rasa gelato lembut dengan waffle cone renyah buatan sendiri.", "badge": "Favorit"}, {"name": "Fresh Fruit Sorbetto", "cat": "Gelato & Sorbet", "price": 25000, "desc": "Sorbet buah segar dairy-free (Mango, Raspberry, Lemon Basil).", "badge": ""}, {"name": "Gelato Family Pint (500 ml)", "cat": "Takeaway Pack", "price": 63000, "desc": "Kemasan insulated untuk dibawa pulang, muat hingga 3 rasa pilihan.", "badge": "Sharing"}, {"name": "Classic Affogato al Caffè", "cat": "Kopi & Dessert", "price": 32000, "desc": "Espresso shot panas disiram di atas scoop Vanilla Bean Gelato.", "badge": "Best Seller"}, {"name": "Iced Cafe Latte", "cat": "Kopi & Dessert", "price": 26000, "desc": "Espresso house blend dengan susu segar dingin yang seimbang.", "badge": ""}, {"name": "Artisan Hot Chocolate", "cat": "Minuman Non-Kopi", "price": 28000, "desc": "Cokelat Italia pekat hangat, pas dipadukan dengan croissant.", "badge": ""}, {"name": "Butter Croissant", "cat": "Pastry", "price": 25000, "desc": "Pastry renyah berlapis mentega, cocok pendamping kopi & gelato.", "badge": ""}];
+    const MENU = [{"name": "Gelato Small / Cone (1 Rasa)", "cat": "Artisan Gelato (Cup / Cone)", "price": 19000, "variant": "1 Flavor", "badge": "Best Seller", "desc": "1 scoop gelato artisan Italia tekstur padat lembut (pilihan cup atau cone)."}, {"name": "Gelato Medium (2–3 Rasa)", "cat": "Artisan Gelato (Cup / Cone)", "price": 29000, "variant": "2–3 Flavors", "badge": "Best Seller", "desc": "Kombinasi 2–3 rasa etalase: Hojicha Espresso, Fantasia di Agrumi, Martabak Manis, Cioccolato, Earl Grey, Pink Fairy, Minty Breeze."}, {"name": "Gelato Large Cup", "cat": "Artisan Gelato (Cup / Cone)", "price": 40000, "variant": "3 Flavors", "badge": "Favorit", "desc": "Porsi besar dengan pilihan hingga 3 rasa gelato klasik atau sorbet buah segar."}, {"name": "Pint 300gr Special (Durian Monthong)", "cat": "Takeaway Pint (300gr)", "price": 121300, "variant": "300 Gram", "badge": "Favorit", "desc": "Kemasan pint 300gr rasa Special seperti Durian Monthong asli."}, {"name": "Pint 300gr Signature (Pistachio / Musang King)", "cat": "Takeaway Pint (300gr)", "price": 153200, "variant": "300 Gram", "badge": "Signature", "desc": "Kemasan pint 300gr varian Signature premium (Pistachio Italia / Durian Musang King)."}, {"name": "Manuka Honey Americano", "cat": "Coffee & Espresso", "price": 43750, "variant": "Ice", "badge": "Signature", "desc": "Americano segar dipadu manis alami madu Manuka premium."}, {"name": "Avocado Latte", "cat": "Coffee & Espresso", "price": 42100, "variant": "Ice", "badge": "Favorit", "desc": "Perpaduan alpukat creamy dengan espresso dan susu dingin."}, {"name": "Citrus Coffee", "cat": "Coffee & Espresso", "price": 40800, "variant": "Ice", "badge": "", "desc": "Kopi dingin segar dengan sentuhan aroma jeruk sitrus."}, {"name": "Umami Latte", "cat": "Coffee & Espresso", "price": 39600, "variant": "Ice", "badge": "Best Seller", "desc": "Es kopi susu signature Otello dengan rasa creamy gurih seimbang."}, {"name": "Americano", "cat": "Coffee & Espresso", "price": 37000, "variant": "Hot / Ice", "badge": "", "desc": "Espresso shot dengan air mineral hangat atau dingin."}, {"name": "Manuka Berry Americano", "cat": "Coffee & Espresso", "price": 36250, "variant": "Ice", "badge": "", "desc": "Kopi hitam dingin berpadu madu Manuka dan kesegaran buah beri."}, {"name": "Belgian Chocolate", "cat": "Non-Coffee & Refreshment", "price": 43400, "variant": "Hot", "badge": "Favorit", "desc": "Cokelat Belgia panas pekat dan lembut, pasangan tepat untuk gelato."}, {"name": "Strawberry Yakult", "cat": "Non-Coffee & Refreshment", "price": 42100, "variant": "Ice", "badge": "", "desc": "Minuman probiotik Yakult segar dengan stroberi manis asam."}, {"name": "Lemon Yakult", "cat": "Non-Coffee & Refreshment", "price": 42100, "variant": "Ice", "badge": "", "desc": "Perpaduan lemon segar dan Yakult yang ringan dingin."}, {"name": "Pink Berry Milk", "cat": "Non-Coffee & Refreshment", "price": 40800, "variant": "Ice", "badge": "Favorit", "desc": "Susu creamy manis segar dengan buah beri merah muda."}, {"name": "Lemon Fresh", "cat": "Non-Coffee & Refreshment", "price": 37000, "variant": "Ice", "badge": "", "desc": "Minuman perasan lemon murni dingin pelepas dahaga."}, {"name": "Strawberry Tea", "cat": "Non-Coffee & Refreshment", "price": 35700, "variant": "Ice", "badge": "", "desc": "Teh dingin harum dengan sentuhan rasa stroberi segar."}, {"name": "Mala Cream Soup (Beef / Chicken)", "cat": "Italian Bites & Soup", "price": 67600, "variant": "Warm", "badge": "Signature", "desc": "Sup krim hangat dengan sensasi pedas mala aromatik pilihan daging sapi atau ayam."}, {"name": "Chicken Cream Soup", "cat": "Italian Bites & Soup", "price": 58800, "variant": "Warm", "badge": "Favorit", "desc": "Sup krim ayam gurih lembut disajikan hangat."}, {"name": "Creamy Corn Soup", "cat": "Italian Bites & Soup", "price": 48300, "variant": "Warm", "badge": "", "desc": "Sup krim jagung manis hangat yang lembut."}, {"name": "Onion Ring", "cat": "Italian Bites & Soup", "price": 56100, "variant": "Sharing", "badge": "", "desc": "Bawang bombai goreng tepung renyah keemasan."}, {"name": "Belgian Fries / Truffle Fries", "cat": "Italian Bites & Soup", "price": 55000, "variant": "Sharing", "badge": "Best Seller", "desc": "Kentang goreng ala Belgia dengan aroma minyak truffle gurih."}, {"name": "British Sandwich A (Cheese + Egg)", "cat": "Italian Bites & Soup", "price": 45900, "variant": "Light Meal", "badge": "", "desc": "Roti lapis klasik lembut dengan isian keju dan telur gurih."}, {"name": "Bruschetta (Smoked Beef / Bolognese)", "cat": "Italian Bites & Soup", "price": 39600, "variant": "Italian Bite", "badge": "Favorit", "desc": "Roti panggang renyah ala Italia dengan topping smoked beef atau saus bolognese."}];
 
     const cart = new Map();
     let activeCat = 'Semua';
     let query = '';
+    let onlyBest = false;
+    let onlyBudget = false;
 
     const fmtRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
     const esc = (s) => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
     const cats = ['Semua', ...new Set(MENU.map(m => m.cat))];
+    const catCounts = { Semua: MENU.length };
+    for (const m of MENU) catCounts[m.cat] = (catCounts[m.cat] || 0) + 1;
+
     const catTabsEl = document.getElementById('catTabs');
     const menuListEl = document.getElementById('menuList');
 
     function renderTabs() {
       catTabsEl.innerHTML = cats.map(c =>
-        `<button class="cat-tab ${c === activeCat ? 'active' : ''}" data-cat="${esc(c)}" type="button">${esc(c)}</button>`
+        `<button class="cat-tab ${c === activeCat ? 'active' : ''}" data-cat="${esc(c)}" type="button">${esc(c)}<span class="cnt">(${catCounts[c] || 0})</span></button>`
       ).join('');
       catTabsEl.querySelectorAll('.cat-tab').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -346,11 +380,14 @@
       const q = query.trim().toLowerCase();
       const filtered = MENU.filter(item => {
         if (activeCat !== 'Semua' && item.cat !== activeCat) return false;
-        if (q && !`${item.name} ${item.desc} ${item.cat}`.toLowerCase().includes(q)) return false;
+        if (onlyBest && !item.badge) return false;
+        if (onlyBudget && Number(item.price || 0) > 35000) return false;
+        if (q && !`${item.name} ${item.desc} ${item.cat} ${item.variant || ''}`.toLowerCase().includes(q)) return false;
         return true;
       });
+      document.getElementById('menuStats').textContent = `${filtered.length} / ${MENU.length} menu`;
       if (!filtered.length) {
-        menuListEl.innerHTML = '<div style="text-align:center;padding:32px;color:#6E6259;font-size:13px;">Menu tidak ditemukan. Coba kata kunci lain.</div>';
+        menuListEl.innerHTML = '<div style="text-align:center;padding:32px;color:#6E6259;font-size:13px;">Menu tidak ditemukan. Coba kata kunci atau matikan filter lain.</div>';
         return;
       }
       const grouped = new Map();
@@ -360,7 +397,7 @@
       }
       let out = '';
       for (const [cat, list] of grouped.entries()) {
-        out += `<h2 class="sec-title">${esc(cat)}</h2>`;
+        out += `<div class="sec-head"><h2 class="sec-title">${esc(cat)}</h2><span class="sec-cnt">${list.length} menu</span></div>`;
         for (const it of list) {
           const qty = cart.get(it.name) || 0;
           const ctrl = qty === 0
@@ -372,6 +409,7 @@
                 <div class="item-top">
                   <span class="item-name">${esc(it.name)}</span>
                   ${it.badge ? `<span class="item-badge">${esc(it.badge)}</span>` : ''}
+                  ${it.variant ? `<span class="item-var">${esc(it.variant)}</span>` : ''}
                 </div>
                 <div class="item-desc">${esc(it.desc)}</div>
                 <div class="item-price">${fmtRp(it.price)}</div>
@@ -422,6 +460,16 @@
 
     document.getElementById('menuSearch').addEventListener('input', (e) => {
       query = e.target.value;
+      renderMenu();
+    });
+    document.getElementById('qfBest').addEventListener('click', (e) => {
+      onlyBest = !onlyBest;
+      e.currentTarget.classList.toggle('active', onlyBest);
+      renderMenu();
+    });
+    document.getElementById('qfBudget').addEventListener('click', (e) => {
+      onlyBudget = !onlyBudget;
+      e.currentTarget.classList.toggle('active', onlyBudget);
       renderMenu();
     });
     document.getElementById('cartBar').addEventListener('click', openOrderModal);

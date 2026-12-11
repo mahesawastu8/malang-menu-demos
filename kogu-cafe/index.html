@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Menu Digital — Kogu Café (Klojen)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B84A24'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' fill='white'%3E%E2%98%95%3C/text%3E%3C/svg%3E" />
   <meta name="description" content="Lihat daftar menu digital, kisaran harga, jam buka, dan rute Google Maps Kogu Café di Klojen, Malang." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,6 +136,18 @@
       margin-bottom: 10px; outline: none;
     }
     .search-box:focus { border-color: var(--accent); }
+    .quick-filters {
+      display: flex; gap: 6px; margin-bottom: 9px; flex-wrap: wrap; align-items: center;
+    }
+    .qf-pill {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      font-family: inherit; font-size: 11.5px; font-weight: 700;
+      padding: 5px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .qf-pill.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .menu-stats {
+      margin-left: auto; font-size: 11px; font-weight: 700; color: var(--muted);
+    }
     .cat-tabs {
       display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px;
       scrollbar-width: none;
@@ -142,16 +155,22 @@
     .cat-tabs::-webkit-scrollbar { display: none; }
     .cat-tab {
       flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface);
-      color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 600;
-      padding: 7px 13px; border-radius: 999px; cursor: pointer;
+      color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px; cursor: pointer;
     }
+    .cat-tab .cnt { opacity: 0.72; font-size: 11px; margin-left: 3px; }
     .cat-tab.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
 
     .menu-list { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin: 10px 2px 2px; border-bottom: 1px dashed var(--border); padding-bottom: 4px;
+    }
     .sec-title {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: 17px; color: var(--ink); margin: 8px 2px 2px;
+      font-size: 17px; color: var(--ink);
     }
+    .sec-cnt { font-size: 11.5px; font-weight: 600; color: var(--muted); }
     .item-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 14px; padding: 13px 14px;
@@ -159,12 +178,16 @@
     }
     .item-info { flex: 1; min-width: 0; }
     .item-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; }
-    .item-name { font-weight: 700; font-size: 14.5px; color: var(--ink); }
+    .item-name { font-weight: 700; font-size: 14px; color: var(--ink); }
     .item-badge {
       font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
       background: var(--accent-soft); color: var(--accent);
     }
-    .item-desc { font-size: 12px; color: var(--muted); line-height: 1.45; margin-bottom: 8px; }
+    .item-var {
+      font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px;
+      background: #F3EDE4; color: #5C5047;
+    }
+    .item-desc { font-size: 12px; color: var(--muted); line-height: 1.45; margin-bottom: 7px; }
     .item-price { font-weight: 700; font-size: 14px; color: var(--accent); }
 
     .qty-ctrl { display: flex; align-items: center; gap: 6px; flex-shrink: 0; align-self: center; }
@@ -262,6 +285,11 @@
 
     <div class="sticky-controls">
       <input id="menuSearch" class="search-box" type="search" placeholder="Cari kopi, matcha, makanan, snack..." />
+      <div class="quick-filters">
+        <button class="qf-pill" id="qfBest" type="button">🔥 Best Seller</button>
+        <button class="qf-pill" id="qfBudget" type="button">💰 ≤ Rp 35rb</button>
+        <span class="menu-stats" id="menuStats"></span>
+      </div>
       <div class="cat-tabs" id="catTabs"></div>
     </div>
 
@@ -274,7 +302,8 @@
     </section>
 
     <footer class="footer">
-      Menu Digital Resmi · Kogu Café · Klojen, Malang
+      Menu Digital Resmi · Kogu Café · Klojen, Malang<br>
+      <span style="opacity:.82">Harga referensi publik — dapat disesuaikan sewaktu-waktu mengikuti daftar menu kasir.</span>
     </footer>
   </div>
 
@@ -316,22 +345,27 @@
   <script>
     const CAFE_NAME = "Kogu Café";
     const WA_NUMBER = "6285161866188";
-    const MENU = [{"name": "Signature Kogu Coffee", "cat": "Makanan Utama", "price": 37000, "desc": "Menu andalan favorit pengunjung Kogu Café.", "badge": "Favorit"}, {"name": "Kogyudon", "cat": "Makanan Utama", "price": 37000, "desc": "Menu andalan favorit pengunjung Kogu Café.", "badge": "Favorit"}, {"name": "Honey Karaage", "cat": "Makanan Utama", "price": 37000, "desc": "Menu andalan favorit pengunjung Kogu Café.", "badge": "Favorit"}, {"name": "Mie Jawa", "cat": "Makanan Utama", "price": 37000, "desc": "Menu andalan favorit pengunjung Kogu Café.", "badge": "Favorit"}, {"name": "Kopi Susu Gula Aren", "cat": "Kopi & Espresso", "price": 23000, "desc": "Espresso house blend, susu segar, dan gula aren organik.", "badge": "Best Seller"}, {"name": "Iced Americano", "cat": "Kopi & Espresso", "price": 21000, "desc": "Double shot arabika pilihan, segar dan clean finish.", "badge": ""}, {"name": "Caramel Macchiato", "cat": "Kopi & Espresso", "price": 28000, "desc": "Perpaduan espresso, susu creamy, dan saus karamel.", "badge": ""}, {"name": "Matcha Latte Premium", "cat": "Non-Kopi", "price": 27000, "desc": "Bubuk matcha Jepang autentik dengan susu pilihan (hot/ice).", "badge": "Favorit"}, {"name": "Signature Dark Chocolate", "cat": "Non-Kopi", "price": 26000, "desc": "Cokelat pekat creamy, cocok untuk teman nongkrong & WFC.", "badge": ""}, {"name": "Lychee Tea Fresh", "cat": "Non-Kopi", "price": 22000, "desc": "Teh seduh wangi dengan buah leci utuh yang menyegarkan.", "badge": ""}, {"name": "Chicken Katsu Rice Bowl", "cat": "Makanan Utama", "price": 37000, "desc": "Nasi hangat, ayam katsu renyah, saus teriyaki/mentai & salad.", "badge": "Best Seller"}, {"name": "Nasi Goreng Spesial", "cat": "Makanan Utama", "price": 37000, "desc": "Nasi goreng bumbu rempah dengan telur mata sapi & kerupuk.", "badge": ""}];
+    const MENU = [{"name": "Kogyudon", "cat": "Main Course & Nasi", "price": 53625, "variant": "Best Seller", "badge": "Best Seller", "desc": "Beef gyudon andalan Kogu di atas nasi hangat dengan irisan daging gurih manis."}, {"name": "Nasi Oseng Ayam Rempah", "cat": "Main Course & Nasi", "price": 45375, "variant": "Nusantara", "badge": "Favorit", "desc": "Oseng ayam berbumbu rempah Nusantara wangi pedas gurih."}, {"name": "Mie Goreng Jawa", "cat": "Main Course & Nasi", "price": 44000, "variant": "Nusantara", "badge": "Favorit", "desc": "Mie goreng khas Jawa dimasak smoky dengan sayuran, telur, dan ayam."}, {"name": "Nasi Goreng Teri Sambal Hijau", "cat": "Main Course & Nasi", "price": 41250, "variant": "Nusantara", "badge": "", "desc": "Nasi goreng gurih dengan teri renyah dan sambal ijo segar."}, {"name": "Sweet Honey Karaage", "cat": "Main Course & Nasi", "price": 39875, "variant": "Rice Bowl", "badge": "Best Seller", "desc": "Ayam karaage renyah dibalut saus madu manis gurih di atas nasi hangat."}, {"name": "BBQ Pan-fried Chicken Breast", "cat": "Healthy Food & Salad", "price": 50875, "variant": "Healthy", "badge": "", "desc": "Dada ayam panggang tinggi protein dengan saus BBQ dan sayuran segar."}, {"name": "Blackpepper Pan-fried Chicken Breast", "cat": "Healthy Food & Salad", "price": 50875, "variant": "Healthy", "badge": "", "desc": "Dada ayam pan-fried lembut dengan saus lada hitam hangat."}, {"name": "Creamy Mushroom Pan-fried Chicken Breast", "cat": "Healthy Food & Salad", "price": 50875, "variant": "Healthy", "badge": "Favorit", "desc": "Dada ayam panggang berbalut saus jamur creamy gurih."}, {"name": "Japanese Sesame Salad", "cat": "Healthy Food & Salad", "price": 50875, "variant": "Healthy", "badge": "", "desc": "Salad sayur segar dengan dressing wijen sangrai khas Jepang."}, {"name": "Lemon Ranch Salad", "cat": "Healthy Food & Salad", "price": 48125, "variant": "Healthy", "badge": "", "desc": "Salad renyah dengan dressing lemon ranch yang ringan dan segar."}, {"name": "Kogu Signature Salad", "cat": "Healthy Food & Salad", "price": 48125, "variant": "Healthy", "badge": "Signature", "desc": "Racikan salad andalan Kogu Cafe lengkap dengan topping protein."}, {"name": "Potato Wedges", "cat": "Snack", "price": 34375, "variant": "Sharing", "badge": "", "desc": "Potongan kentang wedges berbumbu gurih digoreng renyah keemasan."}, {"name": "Kogu To Go (Signature Gula Aren)", "cat": "Coffee & Signature", "price": 30250, "variant": "Ice", "badge": "Best Seller", "desc": "Es kopi susu gula aren signature khas Kogu Cafe, manis creamy seimbang."}, {"name": "Kyoto Latte", "cat": "Coffee & Signature", "price": 41250, "variant": "Ice", "badge": "Signature", "desc": "Kopi susu spesial bernuansa Jepang yang lembut dan aromatik."}, {"name": "English Frappe", "cat": "Coffee & Signature", "price": 38500, "variant": "Ice Blended", "badge": "", "desc": "Minuman kopi blended creamy dengan sentuhan rasa khas Inggris."}, {"name": "Coffee Caramel Macchiato", "cat": "Coffee & Signature", "price": 38500, "variant": "Ice", "badge": "Favorit", "desc": "Espresso, susu segar, dan drizzle saus karamel manis gurih."}, {"name": "Avocado Coffee", "cat": "Coffee & Signature", "price": 38500, "variant": "Ice", "badge": "Favorit", "desc": "Perpaduan alpukat lembut kental dengan shot espresso segar."}, {"name": "Salted Caramel Coffee", "cat": "Coffee & Signature", "price": 33000, "variant": "Ice", "badge": "Best Seller", "desc": "Es kopi susu dengan keseimbangan karamel manis dan sedikit gurih."}, {"name": "Vanilla Coffee / Latte", "cat": "Coffee & Signature", "price": 30250, "variant": "Ice", "badge": "", "desc": "Kopi susu lembut dengan aroma sirup vanila klasik."}, {"name": "Ireland Latte (Hazelnut)", "cat": "Coffee & Signature", "price": 30250, "variant": "Ice", "badge": "", "desc": "Kopi susu nutty dengan aroma hazelnut panggang yang harum."}, {"name": "Coffee Eclair", "cat": "Coffee & Signature", "price": 30250, "variant": "Ice", "badge": "", "desc": "Es kopi susu manis lembut terinspirasi dessert eclair."}, {"name": "Cappuccino", "cat": "Coffee & Signature", "price": 30250, "variant": "Hot / Ice", "badge": "", "desc": "Espresso seimbang dengan susu dan foam lembut (Ice Rp31.625)."}, {"name": "Cafe Latte", "cat": "Coffee & Signature", "price": 30250, "variant": "Hot / Ice", "badge": "", "desc": "Espresso dipadu susu segar creamy (Ice Rp31.625)."}, {"name": "Flat White", "cat": "Coffee & Signature", "price": 27500, "variant": "Hot / Ice", "badge": "", "desc": "Double ristretto dengan tekstur susu silky (Ice Rp30.250)."}, {"name": "Americano", "cat": "Coffee & Signature", "price": 23375, "variant": "Hot / Ice", "badge": "", "desc": "Espresso dan air murni, rasa kopi bersih (Ice Rp26.125)."}, {"name": "Sweet Choco Cloud", "cat": "Non-Coffee Series", "price": 41250, "variant": "Ice", "badge": "Favorit", "desc": "Minuman cokelat pekat dengan topping cream cloud lembut."}, {"name": "Korean Berry Gum", "cat": "Non-Coffee Series", "price": 38500, "variant": "Ice", "badge": "", "desc": "Minuman manis segar rasa berry ala kafe Korea."}, {"name": "Matcha Berry", "cat": "Non-Coffee Series", "price": 38500, "variant": "Ice", "badge": "Best Seller", "desc": "Matcha creamy berlapis selai strawberry manis-asam segar."}, {"name": "Taro Brulee Latte", "cat": "Non-Coffee Series", "price": 35750, "variant": "Ice", "badge": "Favorit", "desc": "Taro latte lembut dengan sentuhan karamel creme brulee."}, {"name": "Sour Candy", "cat": "Non-Coffee Series", "price": 34375, "variant": "Ice", "badge": "", "desc": "Minuman segar manis-asam warna-warni dari series favorit Kogu."}, {"name": "Sunset At Miami", "cat": "Non-Coffee Series", "price": 34375, "variant": "Ice", "badge": "", "desc": "Mocktail buah tropis menyegarkan dengan gradasi warna sunset."}, {"name": "Royal Berries", "cat": "Non-Coffee Series", "price": 34375, "variant": "Ice", "badge": "", "desc": "Sajian buah beri segar yang dingin dan ringan."}, {"name": "Redvelvet Cheesecake", "cat": "Non-Coffee Series", "price": 34375, "variant": "Ice", "badge": "", "desc": "Red velvet creamy dipadu rasa cheesecake gurih manis."}, {"name": "Strawberry Milk", "cat": "Non-Coffee Series", "price": 34375, "variant": "Ice", "badge": "", "desc": "Susu segar dengan potongan compote stroberi ala Korea."}, {"name": "Classic Cocoa Crispy", "cat": "Non-Coffee Series", "price": 33000, "variant": "Ice", "badge": "", "desc": "Cokelat dingin klasik dengan topping crispy renyah."}, {"name": "Classic Matcha Crispy", "cat": "Non-Coffee Series", "price": 33000, "variant": "Ice", "badge": "", "desc": "Matcha dingin creamy dengan taburan crispy."}, {"name": "Deep Cocoa Latte", "cat": "Non-Coffee Series", "price": 33000, "variant": "Hot / Ice", "badge": "", "desc": "Cokelat hitam pekat berpadu susu lembut."}, {"name": "Scuba Dive", "cat": "Non-Coffee Series", "price": 30250, "variant": "Ice", "badge": "", "desc": "Minuman biru segar menyegarkan untuk cuaca siang Malang."}, {"name": "Hibiscus Berry Tea", "cat": "Tea Series", "price": 33000, "variant": "Ice", "badge": "Favorit", "desc": "Teh bunga hibiscus wangi dipadu kesegaran buah beri."}, {"name": "Cookies n Cream Milk Tea", "cat": "Tea Series", "price": 33000, "variant": "Ice", "badge": "", "desc": "Milk tea lembut dengan remahan biskuit cokelat renyah."}, {"name": "Teh Tarik", "cat": "Tea Series", "price": 33000, "variant": "Hot / Ice", "badge": "", "desc": "Teh tarik kental manis gurih dengan busa lembut."}, {"name": "Lemonade Winter Melon Tea", "cat": "Tea Series", "price": 33000, "variant": "Ice", "badge": "", "desc": "Teh kundur manis ringan dipadu perasan lemon segar."}, {"name": "Sparkling Rose Tea", "cat": "Tea Series", "price": 33000, "variant": "Ice", "badge": "", "desc": "Teh mawar aromatik bersoda lembut yang menyegarkan."}];
 
     const cart = new Map();
     let activeCat = 'Semua';
     let query = '';
+    let onlyBest = false;
+    let onlyBudget = false;
 
     const fmtRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
     const esc = (s) => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
     const cats = ['Semua', ...new Set(MENU.map(m => m.cat))];
+    const catCounts = { Semua: MENU.length };
+    for (const m of MENU) catCounts[m.cat] = (catCounts[m.cat] || 0) + 1;
+
     const catTabsEl = document.getElementById('catTabs');
     const menuListEl = document.getElementById('menuList');
 
     function renderTabs() {
       catTabsEl.innerHTML = cats.map(c =>
-        `<button class="cat-tab ${c === activeCat ? 'active' : ''}" data-cat="${esc(c)}" type="button">${esc(c)}</button>`
+        `<button class="cat-tab ${c === activeCat ? 'active' : ''}" data-cat="${esc(c)}" type="button">${esc(c)}<span class="cnt">(${catCounts[c] || 0})</span></button>`
       ).join('');
       catTabsEl.querySelectorAll('.cat-tab').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -346,11 +380,14 @@
       const q = query.trim().toLowerCase();
       const filtered = MENU.filter(item => {
         if (activeCat !== 'Semua' && item.cat !== activeCat) return false;
-        if (q && !`${item.name} ${item.desc} ${item.cat}`.toLowerCase().includes(q)) return false;
+        if (onlyBest && !item.badge) return false;
+        if (onlyBudget && Number(item.price || 0) > 35000) return false;
+        if (q && !`${item.name} ${item.desc} ${item.cat} ${item.variant || ''}`.toLowerCase().includes(q)) return false;
         return true;
       });
+      document.getElementById('menuStats').textContent = `${filtered.length} / ${MENU.length} menu`;
       if (!filtered.length) {
-        menuListEl.innerHTML = '<div style="text-align:center;padding:32px;color:#6E6259;font-size:13px;">Menu tidak ditemukan. Coba kata kunci lain.</div>';
+        menuListEl.innerHTML = '<div style="text-align:center;padding:32px;color:#6E6259;font-size:13px;">Menu tidak ditemukan. Coba kata kunci atau matikan filter lain.</div>';
         return;
       }
       const grouped = new Map();
@@ -360,7 +397,7 @@
       }
       let out = '';
       for (const [cat, list] of grouped.entries()) {
-        out += `<h2 class="sec-title">${esc(cat)}</h2>`;
+        out += `<div class="sec-head"><h2 class="sec-title">${esc(cat)}</h2><span class="sec-cnt">${list.length} menu</span></div>`;
         for (const it of list) {
           const qty = cart.get(it.name) || 0;
           const ctrl = qty === 0
@@ -372,6 +409,7 @@
                 <div class="item-top">
                   <span class="item-name">${esc(it.name)}</span>
                   ${it.badge ? `<span class="item-badge">${esc(it.badge)}</span>` : ''}
+                  ${it.variant ? `<span class="item-var">${esc(it.variant)}</span>` : ''}
                 </div>
                 <div class="item-desc">${esc(it.desc)}</div>
                 <div class="item-price">${fmtRp(it.price)}</div>
@@ -422,6 +460,16 @@
 
     document.getElementById('menuSearch').addEventListener('input', (e) => {
       query = e.target.value;
+      renderMenu();
+    });
+    document.getElementById('qfBest').addEventListener('click', (e) => {
+      onlyBest = !onlyBest;
+      e.currentTarget.classList.toggle('active', onlyBest);
+      renderMenu();
+    });
+    document.getElementById('qfBudget').addEventListener('click', (e) => {
+      onlyBudget = !onlyBudget;
+      e.currentTarget.classList.toggle('active', onlyBudget);
       renderMenu();
     });
     document.getElementById('cartBar').addEventListener('click', openOrderModal);

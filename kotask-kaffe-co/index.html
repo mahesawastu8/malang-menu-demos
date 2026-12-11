@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Menu Digital — Roekeloos Cafe (Sukun)</title>
-  <meta name="description" content="Lihat daftar menu digital, kisaran harga, jam buka, dan rute Google Maps Roekeloos Cafe di Sukun, Malang." />
+  <title>Menu Digital — Kotäsk Kaffe Co. (Sukun)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B84A24'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' fill='white'%3E%E2%98%95%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Lihat daftar menu digital, kisaran harga, jam buka, dan rute Google Maps Kotäsk Kaffe Co. di Sukun, Malang." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "name": "Roekeloos Cafe", "address": {"@type": "PostalAddress", "streetAddress": "Jl. Tambora No.54, Karangbesuki, Kec. Sukun, Kota Malang, Jawa Timur 65149", "addressLocality": "Sukun", "addressRegion": "Jawa Timur", "addressCountry": "ID"}, "telephone": "082231110003", "priceRange": "Rp 5–25 rb (Est. Warkop)", "geo": {"@type": "GeoCoordinates", "latitude": -7.9669817, "longitude": 112.6118234}, "aggregateRating": {"@type": "AggregateRating", "ratingValue": 4.6, "reviewCount": 290}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "name": "Kotäsk Kaffe Co.", "address": {"@type": "PostalAddress", "streetAddress": "Jl. Raya Langsep No.2B, Pisang Candi, Kec. Sukun, Kota Malang, Jawa Timur 65146", "addressLocality": "Sukun", "addressRegion": "Jawa Timur", "addressCountry": "ID"}, "telephone": "081556433381", "priceRange": "Rp 40–100 rb", "geo": {"@type": "GeoCoordinates", "latitude": -7.9755473, "longitude": 112.612293}, "aggregateRating": {"@type": "AggregateRating", "ratingValue": 4.5, "reviewCount": 2350}}</script>
   <style>
     :root {
       --bg: #FAF7F2;
@@ -135,6 +136,18 @@
       margin-bottom: 10px; outline: none;
     }
     .search-box:focus { border-color: var(--accent); }
+    .quick-filters {
+      display: flex; gap: 6px; margin-bottom: 9px; flex-wrap: wrap; align-items: center;
+    }
+    .qf-pill {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      font-family: inherit; font-size: 11.5px; font-weight: 700;
+      padding: 5px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .qf-pill.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .menu-stats {
+      margin-left: auto; font-size: 11px; font-weight: 700; color: var(--muted);
+    }
     .cat-tabs {
       display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px;
       scrollbar-width: none;
@@ -142,16 +155,22 @@
     .cat-tabs::-webkit-scrollbar { display: none; }
     .cat-tab {
       flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface);
-      color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 600;
-      padding: 7px 13px; border-radius: 999px; cursor: pointer;
+      color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px; cursor: pointer;
     }
+    .cat-tab .cnt { opacity: 0.72; font-size: 11px; margin-left: 3px; }
     .cat-tab.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
 
     .menu-list { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin: 10px 2px 2px; border-bottom: 1px dashed var(--border); padding-bottom: 4px;
+    }
     .sec-title {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: 17px; color: var(--ink); margin: 8px 2px 2px;
+      font-size: 17px; color: var(--ink);
     }
+    .sec-cnt { font-size: 11.5px; font-weight: 600; color: var(--muted); }
     .item-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 14px; padding: 13px 14px;
@@ -159,12 +178,16 @@
     }
     .item-info { flex: 1; min-width: 0; }
     .item-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; }
-    .item-name { font-weight: 700; font-size: 14.5px; color: var(--ink); }
+    .item-name { font-weight: 700; font-size: 14px; color: var(--ink); }
     .item-badge {
       font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
       background: var(--accent-soft); color: var(--accent);
     }
-    .item-desc { font-size: 12px; color: var(--muted); line-height: 1.45; margin-bottom: 8px; }
+    .item-var {
+      font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px;
+      background: #F3EDE4; color: #5C5047;
+    }
+    .item-desc { font-size: 12px; color: var(--muted); line-height: 1.45; margin-bottom: 7px; }
     .item-price { font-weight: 700; font-size: 14px; color: var(--accent); }
 
     .qty-ctrl { display: flex; align-items: center; gap: 6px; flex-shrink: 0; align-self: center; }
@@ -238,30 +261,35 @@
 </head>
 <body>
   <div class="shell">
-    <div class="demo-banner"><strong>Preview Menu Digital QR</strong> — Contoh khusus untuk Roekeloos Cafe. Daftar menu, harga &amp; foto asli disesuaikan 100% dalam 1 hari.</div>
+    <div class="demo-banner"><strong>Preview Menu Digital QR</strong> — Contoh khusus untuk Kotäsk Kaffe Co.. Daftar menu, harga &amp; foto asli disesuaikan 100% dalam 1 hari.</div>
     <header class="hero">
-      <img class="hero-img" src="https://lh3.googleusercontent.com/grass-cs/AABkmLfrxTLNn7d-z_raTrpbngVND2e6h0OkCuYEkDxotsGmCf2MleebUqBlz9oTTmX5b9oCNPMW5Maj4FXArhuOyvRmjJE3P7TqybHQ2bR_Euo6dACSQsI2pVZvj0U0xL_5QcD536kY=w480-h320-k-no" alt="Roekeloos Cafe" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+      <img class="hero-img" src="https://lh3.googleusercontent.com/grass-cs/AABkmLdvERmKZ_Nvy7QsOytM1Ht1RokSrcPJIMs6vO6vZrJVvuKjejrlcTdMrpYuMJQ7UhmbwGnd8eKkt1PyaXwwHRKgYZ2I9lwFhdTbwheuKvSKxSK7vIER_NnFEt6MIJ6TpZoRTjM=w480-h320-k-no" alt="Kotäsk Kaffe Co." referrerpolicy="no-referrer" onerror="this.style.display='none'" />
       <div class="hero-grad"></div>
       <div class="hero-content">
-        <span class="pill pill-star">★ 4.6 (290 ulasan)</span>
-        <h1>Roekeloos Cafe</h1>
-        <div class="hero-sub">Kafe Umum · Sukun, Malang</div>
+        <span class="pill pill-star">★ 4.5 (2.350 ulasan)</span>
+        <h1>Kotäsk Kaffe Co.</h1>
+        <div class="hero-sub">Cafe 24 Jam · Sukun, Malang</div>
       </div>
     </header>
 
     <section class="info-card">
-      <div class="info-row"><strong>Alamat:</strong> Jl. Tambora No.54, Karangbesuki, Kec. Sukun, Kota Malang, Jawa Timur 65149</div>
-      <div class="info-row"><strong>Jam Buka:</strong> Lihat jam di Google Maps</div>
-      <div class="vibes"><span class="vibe-tag">Hemat / Mahasiswa</span></div>
+      <div class="info-row"><strong>Alamat:</strong> Jl. Raya Langsep No.2B, Pisang Candi, Kec. Sukun, Kota Malang, Jawa Timur 65146</div>
+      <div class="info-row"><strong>Jam Buka:</strong> Buka 24 Jam</div>
+      <div class="vibes"><span class="vibe-tag">24 Jam</span><span class="vibe-tag">WFC</span><span class="vibe-tag">Live Music</span><span class="vibe-tag">Hemat / Mahasiswa</span><span class="vibe-tag">Akses Kursi Roda</span></div>
       <div class="actions">
-        <a class="act-btn act-primary" href="https://www.google.com/maps/place/Roekeloos+Cafe/data=!4m7!3m6!1s0x2e78827c82563683:0xbb07ae5f3f241102!8m2!3d-7.9669817!4d112.6118234!16s%2Fg%2F11dfgfbtzd!19sChIJgzZWgnyCeC4RAhEkP1-uB7s" target="_blank" rel="noopener noreferrer">Rute Maps</a>
-        <a class="act-btn act-wa" href="https://wa.me/6282231110003" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="act-btn" href="https://www.instagram.com/Roekelooscafe/" target="_blank" rel="noopener noreferrer" title="@Roekelooscafe">Instagram</a>
+        <a class="act-btn act-primary" href="https://www.google.com/maps/place/Kot%C3%A4sk+Kaffe+Co./data=!4m7!3m6!1s0x2e7883a92ea4de29:0x2224f16bea48af84!8m2!3d-7.9755473!4d112.612293!16s%2Fg%2F11lhb8jv4h!19sChIJKd6kLqmDeC4RhK9I6mvxJCI" target="_blank" rel="noopener noreferrer">Rute Maps</a>
+        <a class="act-btn act-wa" href="https://wa.me/6281556433381" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="act-btn" href="https://www.instagram.com/kotask.kaffe/" target="_blank" rel="noopener noreferrer" title="@kotask.kaffe">Instagram</a>
       </div>
     </section>
 
     <div class="sticky-controls">
       <input id="menuSearch" class="search-box" type="search" placeholder="Cari kopi, matcha, makanan, snack..." />
+      <div class="quick-filters">
+        <button class="qf-pill" id="qfBest" type="button">🔥 Best Seller</button>
+        <button class="qf-pill" id="qfBudget" type="button">💰 ≤ Rp 35rb</button>
+        <span class="menu-stats" id="menuStats"></span>
+      </div>
       <div class="cat-tabs" id="catTabs"></div>
     </div>
 
@@ -269,12 +297,13 @@
 
     <section class="review-card">
       <h3>Suka suasana &amp; menu kami?</h3>
-      <p>Ulasan bintang 5 kamu sangat berarti membantu pelanggan baru menemukan Roekeloos Cafe di Google Maps.</p>
-      <a class="review-cta" href="https://www.google.com/maps/place/Roekeloos+Cafe/data=!4m7!3m6!1s0x2e78827c82563683:0xbb07ae5f3f241102!8m2!3d-7.9669817!4d112.6118234!16s%2Fg%2F11dfgfbtzd!19sChIJgzZWgnyCeC4RAhEkP1-uB7s" target="_blank" rel="noopener noreferrer">★ Beri Ulasan di Google Maps</a>
+      <p>Ulasan bintang 5 kamu sangat berarti membantu pelanggan baru menemukan Kotäsk Kaffe Co. di Google Maps.</p>
+      <a class="review-cta" href="https://www.google.com/maps/place/Kot%C3%A4sk+Kaffe+Co./data=!4m7!3m6!1s0x2e7883a92ea4de29:0x2224f16bea48af84!8m2!3d-7.9755473!4d112.612293!16s%2Fg%2F11lhb8jv4h!19sChIJKd6kLqmDeC4RhK9I6mvxJCI" target="_blank" rel="noopener noreferrer">★ Beri Ulasan di Google Maps</a>
     </section>
 
     <footer class="footer">
-      Menu Digital Resmi · Roekeloos Cafe · Sukun, Malang
+      Menu Digital Resmi · Kotäsk Kaffe Co. · Sukun, Malang<br>
+      <span style="opacity:.82">Harga referensi publik — dapat disesuaikan sewaktu-waktu mengikuti daftar menu kasir.</span>
     </footer>
   </div>
 
@@ -314,24 +343,29 @@
   </div>
 
   <script>
-    const CAFE_NAME = "Roekeloos Cafe";
-    const WA_NUMBER = "6282231110003";
-    const MENU = [{"name": "Kopi Susu Gula Aren", "cat": "Kopi & Espresso", "price": 13000, "desc": "Espresso house blend, susu segar, dan gula aren organik.", "badge": "Best Seller"}, {"name": "Iced Americano", "cat": "Kopi & Espresso", "price": 11000, "desc": "Double shot arabika pilihan, segar dan clean finish.", "badge": ""}, {"name": "Caramel Macchiato", "cat": "Kopi & Espresso", "price": 18000, "desc": "Perpaduan espresso, susu creamy, dan saus karamel.", "badge": ""}, {"name": "Matcha Latte Premium", "cat": "Non-Kopi", "price": 17000, "desc": "Bubuk matcha Jepang autentik dengan susu pilihan (hot/ice).", "badge": "Favorit"}, {"name": "Signature Dark Chocolate", "cat": "Non-Kopi", "price": 16000, "desc": "Cokelat pekat creamy, cocok untuk teman nongkrong & WFC.", "badge": ""}, {"name": "Lychee Tea Fresh", "cat": "Non-Kopi", "price": 12000, "desc": "Teh seduh wangi dengan buah leci utuh yang menyegarkan.", "badge": ""}, {"name": "Chicken Katsu Rice Bowl", "cat": "Makanan Utama", "price": 15000, "desc": "Nasi hangat, ayam katsu renyah, saus teriyaki/mentai & salad.", "badge": "Best Seller"}, {"name": "Nasi Goreng Spesial", "cat": "Makanan Utama", "price": 15000, "desc": "Nasi goreng bumbu rempah dengan telur mata sapi & kerupuk.", "badge": ""}, {"name": "Spaghetti Carbonara", "cat": "Makanan Utama", "price": 21000, "desc": "Pasta al dente dengan saus krim gurih, smoked beef & keju.", "badge": ""}, {"name": "Mix Platter Sharing", "cat": "Snack & Pastry", "price": 15000, "desc": "Kentang goreng, sosis, nugget & saus cocol — pas buat rame-rame.", "badge": "Sharing"}, {"name": "Butter Croissant", "cat": "Snack & Pastry", "price": 15000, "desc": "Pastry renyah berlapis mentega hangat, cocok teman ngopi.", "badge": ""}, {"name": "Pisang Goreng Keju Cokelat", "cat": "Snack & Pastry", "price": 12000, "desc": "Pisang kepok renyah topping keju parut & susu kental manis.", "badge": ""}];
+    const CAFE_NAME = "Kotäsk Kaffe Co.";
+    const WA_NUMBER = "6281556433381";
+    const MENU = [{"name": "Swedish Meatball", "cat": "Signature Western & Steak", "price": 72000, "variant": "Best Seller", "badge": "Best Seller", "desc": "Bola daging khas Swedia disajikan lengkap dengan saus gravy creamy, selai berry, dan mashed potato."}, {"name": "Aussie Tenderloin Steak", "cat": "Signature Western & Steak", "price": 109200, "variant": "Steak", "badge": "Signature", "desc": "Daging has dalam impor Australia panggang empuk juicy dengan side dish dan saus pilihan."}, {"name": "Aussie Sirloin Steak", "cat": "Signature Western & Steak", "price": 104400, "variant": "Steak", "badge": "Favorit", "desc": "Sirloin impor Australia berbumbu gurih dengan tingkat kematangan sesuai selera."}, {"name": "Chicken Parm", "cat": "Signature Western & Steak", "price": 85200, "variant": "Western", "badge": "Favorit", "desc": "Ayam fillet crispy dengan saus tomat marinara dan lelehan keju parmesan/mozzarella."}, {"name": "48hr Smoked Chicken Steak", "cat": "Signature Western & Steak", "price": 80400, "variant": "Smoked", "badge": "Signature", "desc": "Ayam steak diasap perlahan 48 jam sehingga smoky, lembut, dan juicy."}, {"name": "Cod Fish Steak", "cat": "Signature Western & Steak", "price": 75600, "variant": "Seafood", "badge": "", "desc": "Fillet ikan cod lembut panggang dengan saus gurih ringan."}, {"name": "Chicken Steak", "cat": "Signature Western & Steak", "price": 74400, "variant": "Steak", "badge": "", "desc": "Chicken steak panggang gurih lengkap dengan kentang dan sayuran."}, {"name": "Chicken Schnitzel", "cat": "Signature Western & Steak", "price": 68400, "variant": "Western", "badge": "Best Seller", "desc": "Fillet ayam tepung panir renyah keemasan ala Eropa dengan saus pendamping."}, {"name": "Lasagna", "cat": "Pasta, Asian & Sandwich", "price": 68400, "variant": "Baked", "badge": "Favorit", "desc": "Lasagna panggang berlapis daging cincang bolognese dan keju lumer."}, {"name": "Pasta Alfredo / Bolognese", "cat": "Pasta, Asian & Sandwich", "price": 61200, "variant": "Pasta", "badge": "", "desc": "Pilihan pasta creamy Alfredo atau saus daging Bolognese (Rp61.200–66.000)."}, {"name": "Pho Bo", "cat": "Pasta, Asian & Sandwich", "price": 56400, "variant": "Asian Soup", "badge": "Favorit", "desc": "Mie kuah kaldu sapi rempah hangat khas Vietnam dengan irisan daging sapi."}, {"name": "Smoked Salmon Bagel", "cat": "Pasta, Asian & Sandwich", "price": 56000, "variant": "Brunch", "badge": "", "desc": "Bagel panggang lembut dengan irisan smoked salmon dan cream cheese."}, {"name": "Asian Crispy Sesame Chicken", "cat": "Pasta, Asian & Sandwich", "price": 51600, "variant": "Asian", "badge": "", "desc": "Ayam renyah saus wijen manis-gurih bergaya Asia."}, {"name": "Beef Panini", "cat": "Pasta, Asian & Sandwich", "price": 49200, "variant": "Sandwich", "badge": "", "desc": "Roti panini panggang hangat berisi daging sapi gurih dan lelehan keju."}, {"name": "Avocadopresso", "cat": "Coffee & Non-Coffee", "price": 48000, "variant": "Signature", "badge": "Best Seller", "desc": "Signature Kotäsk: jus alpukat lembut kental dipadu espresso pekat."}, {"name": "Einspanner White / Black", "cat": "Coffee & Non-Coffee", "price": 40800, "variant": "Signature", "badge": "Favorit", "desc": "Kopi ala Wina dengan lapisan krim dingin tebal lembut (Rp40.800–45.600)."}, {"name": "Mocha Ice", "cat": "Coffee & Non-Coffee", "price": 44400, "variant": "Ice", "badge": "", "desc": "Perpaduan espresso, cokelat pekat, dan susu segar dingin."}, {"name": "Caramel Macchiato Ice", "cat": "Coffee & Non-Coffee", "price": 44400, "variant": "Ice", "badge": "", "desc": "Espresso, susu dingin, dan sirup karamel manis lembut."}, {"name": "Matcha / Chocolate", "cat": "Coffee & Non-Coffee", "price": 44400, "variant": "Hot / Ice", "badge": "Favorit", "desc": "Minuman non-kopi pilihan matcha Jepang atau cokelat pekat creamy."}, {"name": "Coffee Latte Ice", "cat": "Coffee & Non-Coffee", "price": 39000, "variant": "Ice", "badge": "", "desc": "Espresso pilihan dipadu susu segar dingin."}, {"name": "Creamy Ice Coffee", "cat": "Coffee & Non-Coffee", "price": 33600, "variant": "Ice", "badge": "Best Seller", "desc": "Es kopi susu creamy favorit pengunjung Kotäsk Kaffe."}, {"name": "Brown Sugar Ice Coffee", "cat": "Coffee & Non-Coffee", "price": 33400, "variant": "Ice", "badge": "Best Seller", "desc": "Es kopi susu dengan manis legit gula aren."}, {"name": "Americano Ice", "cat": "Coffee & Non-Coffee", "price": 30000, "variant": "Ice", "badge": "", "desc": "Espresso dengan air dingin murni, rasa kopi clean dan segar."}];
 
     const cart = new Map();
     let activeCat = 'Semua';
     let query = '';
+    let onlyBest = false;
+    let onlyBudget = false;
 
     const fmtRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
     const esc = (s) => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
     const cats = ['Semua', ...new Set(MENU.map(m => m.cat))];
+    const catCounts = { Semua: MENU.length };
+    for (const m of MENU) catCounts[m.cat] = (catCounts[m.cat] || 0) + 1;
+
     const catTabsEl = document.getElementById('catTabs');
     const menuListEl = document.getElementById('menuList');
 
     function renderTabs() {
       catTabsEl.innerHTML = cats.map(c =>
-        `<button class="cat-tab ${c === activeCat ? 'active' : ''}" data-cat="${esc(c)}" type="button">${esc(c)}</button>`
+        `<button class="cat-tab ${c === activeCat ? 'active' : ''}" data-cat="${esc(c)}" type="button">${esc(c)}<span class="cnt">(${catCounts[c] || 0})</span></button>`
       ).join('');
       catTabsEl.querySelectorAll('.cat-tab').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -346,11 +380,14 @@
       const q = query.trim().toLowerCase();
       const filtered = MENU.filter(item => {
         if (activeCat !== 'Semua' && item.cat !== activeCat) return false;
-        if (q && !`${item.name} ${item.desc} ${item.cat}`.toLowerCase().includes(q)) return false;
+        if (onlyBest && !item.badge) return false;
+        if (onlyBudget && Number(item.price || 0) > 35000) return false;
+        if (q && !`${item.name} ${item.desc} ${item.cat} ${item.variant || ''}`.toLowerCase().includes(q)) return false;
         return true;
       });
+      document.getElementById('menuStats').textContent = `${filtered.length} / ${MENU.length} menu`;
       if (!filtered.length) {
-        menuListEl.innerHTML = '<div style="text-align:center;padding:32px;color:#6E6259;font-size:13px;">Menu tidak ditemukan. Coba kata kunci lain.</div>';
+        menuListEl.innerHTML = '<div style="text-align:center;padding:32px;color:#6E6259;font-size:13px;">Menu tidak ditemukan. Coba kata kunci atau matikan filter lain.</div>';
         return;
       }
       const grouped = new Map();
@@ -360,7 +397,7 @@
       }
       let out = '';
       for (const [cat, list] of grouped.entries()) {
-        out += `<h2 class="sec-title">${esc(cat)}</h2>`;
+        out += `<div class="sec-head"><h2 class="sec-title">${esc(cat)}</h2><span class="sec-cnt">${list.length} menu</span></div>`;
         for (const it of list) {
           const qty = cart.get(it.name) || 0;
           const ctrl = qty === 0
@@ -372,6 +409,7 @@
                 <div class="item-top">
                   <span class="item-name">${esc(it.name)}</span>
                   ${it.badge ? `<span class="item-badge">${esc(it.badge)}</span>` : ''}
+                  ${it.variant ? `<span class="item-var">${esc(it.variant)}</span>` : ''}
                 </div>
                 <div class="item-desc">${esc(it.desc)}</div>
                 <div class="item-price">${fmtRp(it.price)}</div>
@@ -422,6 +460,16 @@
 
     document.getElementById('menuSearch').addEventListener('input', (e) => {
       query = e.target.value;
+      renderMenu();
+    });
+    document.getElementById('qfBest').addEventListener('click', (e) => {
+      onlyBest = !onlyBest;
+      e.currentTarget.classList.toggle('active', onlyBest);
+      renderMenu();
+    });
+    document.getElementById('qfBudget').addEventListener('click', (e) => {
+      onlyBudget = !onlyBudget;
+      e.currentTarget.classList.toggle('active', onlyBudget);
       renderMenu();
     });
     document.getElementById('cartBar').addEventListener('click', openOrderModal);

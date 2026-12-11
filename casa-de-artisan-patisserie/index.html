@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Menu Digital — Casa De Artisan Patisserie (Klojen)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B84A24'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' fill='white'%3E%E2%98%95%3C/text%3E%3C/svg%3E" />
   <meta name="description" content="Lihat daftar menu digital, kisaran harga, jam buka, dan rute Google Maps Casa De Artisan Patisserie di Klojen, Malang." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,6 +136,18 @@
       margin-bottom: 10px; outline: none;
     }
     .search-box:focus { border-color: var(--accent); }
+    .quick-filters {
+      display: flex; gap: 6px; margin-bottom: 9px; flex-wrap: wrap; align-items: center;
+    }
+    .qf-pill {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      font-family: inherit; font-size: 11.5px; font-weight: 700;
+      padding: 5px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .qf-pill.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .menu-stats {
+      margin-left: auto; font-size: 11px; font-weight: 700; color: var(--muted);
+    }
     .cat-tabs {
       display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px;
       scrollbar-width: none;
@@ -142,16 +155,22 @@
     .cat-tabs::-webkit-scrollbar { display: none; }
     .cat-tab {
       flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface);
-      color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 600;
-      padding: 7px 13px; border-radius: 999px; cursor: pointer;
+      color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px; cursor: pointer;
     }
+    .cat-tab .cnt { opacity: 0.72; font-size: 11px; margin-left: 3px; }
     .cat-tab.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
 
     .menu-list { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin: 10px 2px 2px; border-bottom: 1px dashed var(--border); padding-bottom: 4px;
+    }
     .sec-title {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: 17px; color: var(--ink); margin: 8px 2px 2px;
+      font-size: 17px; color: var(--ink);
     }
+    .sec-cnt { font-size: 11.5px; font-weight: 600; color: var(--muted); }
     .item-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 14px; padding: 13px 14px;
@@ -159,12 +178,16 @@
     }
     .item-info { flex: 1; min-width: 0; }
     .item-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; }
-    .item-name { font-weight: 700; font-size: 14.5px; color: var(--ink); }
+    .item-name { font-weight: 700; font-size: 14px; color: var(--ink); }
     .item-badge {
       font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
       background: var(--accent-soft); color: var(--accent);
     }
-    .item-desc { font-size: 12px; color: var(--muted); line-height: 1.45; margin-bottom: 8px; }
+    .item-var {
+      font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px;
+      background: #F3EDE4; color: #5C5047;
+    }
+    .item-desc { font-size: 12px; color: var(--muted); line-height: 1.45; margin-bottom: 7px; }
     .item-price { font-weight: 700; font-size: 14px; color: var(--accent); }
 
     .qty-ctrl { display: flex; align-items: center; gap: 6px; flex-shrink: 0; align-self: center; }
@@ -262,6 +285,11 @@
 
     <div class="sticky-controls">
       <input id="menuSearch" class="search-box" type="search" placeholder="Cari kopi, matcha, makanan, snack..." />
+      <div class="quick-filters">
+        <button class="qf-pill" id="qfBest" type="button">🔥 Best Seller</button>
+        <button class="qf-pill" id="qfBudget" type="button">💰 ≤ Rp 35rb</button>
+        <span class="menu-stats" id="menuStats"></span>
+      </div>
       <div class="cat-tabs" id="catTabs"></div>
     </div>
 
@@ -274,7 +302,8 @@
     </section>
 
     <footer class="footer">
-      Menu Digital Resmi · Casa De Artisan Patisserie · Klojen, Malang
+      Menu Digital Resmi · Casa De Artisan Patisserie · Klojen, Malang<br>
+      <span style="opacity:.82">Harga referensi publik — dapat disesuaikan sewaktu-waktu mengikuti daftar menu kasir.</span>
     </footer>
   </div>
 
@@ -316,22 +345,27 @@
   <script>
     const CAFE_NAME = "Casa De Artisan Patisserie";
     const WA_NUMBER = "6285555501717";
-    const MENU = [{"name": "French Butter Croissant", "cat": "Artisan Pastry", "price": 26000, "desc": "Pastry flaky renyah menggunakan mentega Prancis berkualitas.", "badge": "Best Seller"}, {"name": "Pain au Chocolat", "cat": "Artisan Pastry", "price": 28000, "desc": "Lapisan puff pastry dengan isian dark chocolate batang premium.", "badge": "Favorit"}, {"name": "Almond Croissant", "cat": "Artisan Pastry", "price": 32000, "desc": "Isian krim almond manis lembut dengan taburan irisan almond panggang.", "badge": ""}, {"name": "Pistachio Cromboloni", "cat": "Artisan Pastry", "price": 36000, "desc": "Pastry bulat renyah dengan isian krim pistachio lumer.", "badge": "Best Seller"}, {"name": "Basque Burnt Cheesecake", "cat": "Signature Cake", "price": 37000, "desc": "Cheesecake lembut lumer di tengah dengan permukaan karamel khas.", "badge": "Favorit"}, {"name": "Tiramisu Classico", "cat": "Signature Cake", "price": 37000, "desc": "Ladyfinger celup espresso dengan krim mascarpone autentik.", "badge": ""}, {"name": "Artisan Cafe Latte", "cat": "Kopi & Espresso", "price": 27000, "desc": "Espresso arabika pilihan dengan microfoam susu lembut (hot/ice).", "badge": ""}, {"name": "Kopi Susu Gula Aren", "cat": "Kopi & Espresso", "price": 25000, "desc": "Racikan espresso, susu creamy, dan gula aren organik.", "badge": ""}, {"name": "Uji Matcha Latte", "cat": "Non-Kopi", "price": 29000, "desc": "Matcha Jepang autentik dengan susu segar (hot/ice).", "badge": ""}, {"name": "Artisan Earl Grey Tea", "cat": "Non-Kopi", "price": 25000, "desc": "Teh hitam aromatik bergamot, pas menemani cake & pastry.", "badge": ""}];
+    const MENU = [{"name": "Classic French Butter Croissant", "cat": "Croissant & Artisan Pastry", "price": 28000, "variant": "Fresh Bake", "badge": "Best Seller", "desc": "Croissant autentik bergaya Prancis, kulit flaky renyah dengan aroma butter kuat."}, {"name": "Almond Croissant", "cat": "Croissant & Artisan Pastry", "price": 38000, "variant": "Fresh Bake", "badge": "Best Seller", "desc": "Croissant berisi krim almond lembut dengan taburan irisan almond panggang."}, {"name": "Pain au Chocolat", "cat": "Croissant & Artisan Pastry", "price": 34000, "variant": "Fresh Bake", "badge": "Favorit", "desc": "Puff pastry berlapis mentega dengan isian dark chocolate batang premium."}, {"name": "New York Roll", "cat": "Croissant & Artisan Pastry", "price": 38000, "variant": "Fresh Bake", "badge": "Favorit", "desc": "Pastry bulat renyah dengan isian krim lembut aneka rasa."}, {"name": "Seasonal Fruit Danish", "cat": "Croissant & Artisan Pastry", "price": 35000, "variant": "Fresh Bake", "badge": "", "desc": "Danish pastry renyah dengan custard vanila dan potongan buah segar asli."}, {"name": "Tarte au Citron", "cat": "French Cake & Entremet", "price": 42000, "variant": "Artisan", "badge": "Signature", "desc": "Lemon tart klasik Prancis berbahan buah segar tanpa pasta instan, asam-manis pas."}, {"name": "Tartmissu", "cat": "French Cake & Entremet", "price": 45000, "variant": "Artisan", "badge": "Best Seller", "desc": "Kreasi tart renyah dengan isian krim tiramisu mascarpone & kopi."}, {"name": "Marmalade Cremeux", "cat": "French Cake & Entremet", "price": 44000, "variant": "Artisan", "badge": "Favorit", "desc": "Dessert lembut cremeux dengan lapisan marmalade jeruk segar."}, {"name": "Fresh Fruit Tart", "cat": "French Cake & Entremet", "price": 42000, "variant": "Artisan", "badge": "", "desc": "Tart pastry dengan diplomat cream ringan dan buah-buahan segar musiman."}, {"name": "Asem Segan (Artisan Mousse)", "cat": "French Cake & Entremet", "price": 45000, "variant": "Artisan", "badge": "Signature", "desc": "Cake mousse favorit Casa De dengan sensasi rasa segar asam-manis tidak bikin enek."}, {"name": "Coklat Crunchy Cake", "cat": "French Cake & Entremet", "price": 45000, "variant": "Artisan", "badge": "Favorit", "desc": "Lapisan mousse cokelat premium dengan base renyah crunchy."}, {"name": "Caffe Latte", "cat": "Coffee & Tea Pairing", "price": 32000, "variant": "Hot / Ice", "badge": "Best Seller", "desc": "Espresso arabika dengan microfoam susu lembut, pasangan ideal butter croissant."}, {"name": "Cappuccino", "cat": "Coffee & Tea Pairing", "price": 32000, "variant": "Hot", "badge": "", "desc": "Espresso seimbang dengan foam susu tebal."}, {"name": "Americano", "cat": "Coffee & Tea Pairing", "price": 26000, "variant": "Hot / Ice", "badge": "", "desc": "Kopi hitam clean untuk menyeimbangkan rasa manis dessert."}, {"name": "Artisan Matcha Latte", "cat": "Coffee & Tea Pairing", "price": 36000, "variant": "Hot / Ice", "badge": "Favorit", "desc": "Matcha Jepang pekat dikocok halus bersama susu segar."}, {"name": "French Artisan Tea (Pot)", "cat": "Coffee & Tea Pairing", "price": 30000, "variant": "Hot / Ice", "badge": "", "desc": "Pilihan teh daun aromatik (Earl Grey / Chamomile / Fruit Tea) pendamping cake."}];
 
     const cart = new Map();
     let activeCat = 'Semua';
     let query = '';
+    let onlyBest = false;
+    let onlyBudget = false;
 
     const fmtRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
     const esc = (s) => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
     const cats = ['Semua', ...new Set(MENU.map(m => m.cat))];
+    const catCounts = { Semua: MENU.length };
+    for (const m of MENU) catCounts[m.cat] = (catCounts[m.cat] || 0) + 1;
+
     const catTabsEl = document.getElementById('catTabs');
     const menuListEl = document.getElementById('menuList');
 
     function renderTabs() {
       catTabsEl.innerHTML = cats.map(c =>
-        `<button class="cat-tab ${c === activeCat ? 'active' : ''}" data-cat="${esc(c)}" type="button">${esc(c)}</button>`
+        `<button class="cat-tab ${c === activeCat ? 'active' : ''}" data-cat="${esc(c)}" type="button">${esc(c)}<span class="cnt">(${catCounts[c] || 0})</span></button>`
       ).join('');
       catTabsEl.querySelectorAll('.cat-tab').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -346,11 +380,14 @@
       const q = query.trim().toLowerCase();
       const filtered = MENU.filter(item => {
         if (activeCat !== 'Semua' && item.cat !== activeCat) return false;
-        if (q && !`${item.name} ${item.desc} ${item.cat}`.toLowerCase().includes(q)) return false;
+        if (onlyBest && !item.badge) return false;
+        if (onlyBudget && Number(item.price || 0) > 35000) return false;
+        if (q && !`${item.name} ${item.desc} ${item.cat} ${item.variant || ''}`.toLowerCase().includes(q)) return false;
         return true;
       });
+      document.getElementById('menuStats').textContent = `${filtered.length} / ${MENU.length} menu`;
       if (!filtered.length) {
-        menuListEl.innerHTML = '<div style="text-align:center;padding:32px;color:#6E6259;font-size:13px;">Menu tidak ditemukan. Coba kata kunci lain.</div>';
+        menuListEl.innerHTML = '<div style="text-align:center;padding:32px;color:#6E6259;font-size:13px;">Menu tidak ditemukan. Coba kata kunci atau matikan filter lain.</div>';
         return;
       }
       const grouped = new Map();
@@ -360,7 +397,7 @@
       }
       let out = '';
       for (const [cat, list] of grouped.entries()) {
-        out += `<h2 class="sec-title">${esc(cat)}</h2>`;
+        out += `<div class="sec-head"><h2 class="sec-title">${esc(cat)}</h2><span class="sec-cnt">${list.length} menu</span></div>`;
         for (const it of list) {
           const qty = cart.get(it.name) || 0;
           const ctrl = qty === 0
@@ -372,6 +409,7 @@
                 <div class="item-top">
                   <span class="item-name">${esc(it.name)}</span>
                   ${it.badge ? `<span class="item-badge">${esc(it.badge)}</span>` : ''}
+                  ${it.variant ? `<span class="item-var">${esc(it.variant)}</span>` : ''}
                 </div>
                 <div class="item-desc">${esc(it.desc)}</div>
                 <div class="item-price">${fmtRp(it.price)}</div>
@@ -422,6 +460,16 @@
 
     document.getElementById('menuSearch').addEventListener('input', (e) => {
       query = e.target.value;
+      renderMenu();
+    });
+    document.getElementById('qfBest').addEventListener('click', (e) => {
+      onlyBest = !onlyBest;
+      e.currentTarget.classList.toggle('active', onlyBest);
+      renderMenu();
+    });
+    document.getElementById('qfBudget').addEventListener('click', (e) => {
+      onlyBudget = !onlyBudget;
+      e.currentTarget.classList.toggle('active', onlyBudget);
       renderMenu();
     });
     document.getElementById('cartBar').addEventListener('click', openOrderModal);

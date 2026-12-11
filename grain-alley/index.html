@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Menu Digital — Grain Alley (Klojen)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B84A24'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' fill='white'%3E%E2%98%95%3C/text%3E%3C/svg%3E" />
   <meta name="description" content="Lihat daftar menu digital, kisaran harga, jam buka, dan rute Google Maps Grain Alley di Klojen, Malang." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,6 +136,18 @@
       margin-bottom: 10px; outline: none;
     }
     .search-box:focus { border-color: var(--accent); }
+    .quick-filters {
+      display: flex; gap: 6px; margin-bottom: 9px; flex-wrap: wrap; align-items: center;
+    }
+    .qf-pill {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      font-family: inherit; font-size: 11.5px; font-weight: 700;
+      padding: 5px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .qf-pill.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .menu-stats {
+      margin-left: auto; font-size: 11px; font-weight: 700; color: var(--muted);
+    }
     .cat-tabs {
       display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px;
       scrollbar-width: none;
@@ -142,16 +155,22 @@
     .cat-tabs::-webkit-scrollbar { display: none; }
     .cat-tab {
       flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface);
-      color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 600;
-      padding: 7px 13px; border-radius: 999px; cursor: pointer;
+      color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px; cursor: pointer;
     }
+    .cat-tab .cnt { opacity: 0.72; font-size: 11px; margin-left: 3px; }
     .cat-tab.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
 
     .menu-list { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin: 10px 2px 2px; border-bottom: 1px dashed var(--border); padding-bottom: 4px;
+    }
     .sec-title {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: 17px; color: var(--ink); margin: 8px 2px 2px;
+      font-size: 17px; color: var(--ink);
     }
+    .sec-cnt { font-size: 11.5px; font-weight: 600; color: var(--muted); }
     .item-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 14px; padding: 13px 14px;
@@ -159,12 +178,16 @@
     }
     .item-info { flex: 1; min-width: 0; }
     .item-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; }
-    .item-name { font-weight: 700; font-size: 14.5px; color: var(--ink); }
+    .item-name { font-weight: 700; font-size: 14px; color: var(--ink); }
     .item-badge {
       font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
       background: var(--accent-soft); color: var(--accent);
     }
-    .item-desc { font-size: 12px; color: var(--muted); line-height: 1.45; margin-bottom: 8px; }
+    .item-var {
+      font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px;
+      background: #F3EDE4; color: #5C5047;
+    }
+    .item-desc { font-size: 12px; color: var(--muted); line-height: 1.45; margin-bottom: 7px; }
     .item-price { font-weight: 700; font-size: 14px; color: var(--accent); }
 
     .qty-ctrl { display: flex; align-items: center; gap: 6px; flex-shrink: 0; align-self: center; }
@@ -262,6 +285,11 @@
 
     <div class="sticky-controls">
       <input id="menuSearch" class="search-box" type="search" placeholder="Cari kopi, matcha, makanan, snack..." />
+      <div class="quick-filters">
+        <button class="qf-pill" id="qfBest" type="button">🔥 Best Seller</button>
+        <button class="qf-pill" id="qfBudget" type="button">💰 ≤ Rp 35rb</button>
+        <span class="menu-stats" id="menuStats"></span>
+      </div>
       <div class="cat-tabs" id="catTabs"></div>
     </div>
 
@@ -274,7 +302,8 @@
     </section>
 
     <footer class="footer">
-      Menu Digital Resmi · Grain Alley · Klojen, Malang
+      Menu Digital Resmi · Grain Alley · Klojen, Malang<br>
+      <span style="opacity:.82">Harga referensi publik — dapat disesuaikan sewaktu-waktu mengikuti daftar menu kasir.</span>
     </footer>
   </div>
 
@@ -316,22 +345,27 @@
   <script>
     const CAFE_NAME = "Grain Alley";
     const WA_NUMBER = "6287898516454";
-    const MENU = [{"name": "Big Bang Breakfast", "cat": "Makanan Utama", "price": 85000, "desc": "Menu andalan favorit pengunjung Grain Alley.", "badge": "Favorit"}, {"name": "Fluffy Pancake", "cat": "Snack & Pastry", "price": 54000, "desc": "Menu andalan favorit pengunjung Grain Alley.", "badge": "Favorit"}, {"name": "Bagel", "cat": "Makanan Utama", "price": 85000, "desc": "Menu andalan favorit pengunjung Grain Alley.", "badge": "Favorit"}, {"name": "Artisan Tea", "cat": "Non-Kopi", "price": 56000, "desc": "Menu andalan favorit pengunjung Grain Alley.", "badge": "Favorit"}, {"name": "Kopi Susu Gula Aren", "cat": "Kopi & Espresso", "price": 53000, "desc": "Espresso house blend, susu segar, dan gula aren organik.", "badge": "Best Seller"}, {"name": "Iced Americano", "cat": "Kopi & Espresso", "price": 51000, "desc": "Double shot arabika pilihan, segar dan clean finish.", "badge": ""}, {"name": "Caramel Macchiato", "cat": "Kopi & Espresso", "price": 58000, "desc": "Perpaduan espresso, susu creamy, dan saus karamel.", "badge": ""}, {"name": "Matcha Latte Premium", "cat": "Non-Kopi", "price": 57000, "desc": "Bubuk matcha Jepang autentik dengan susu pilihan (hot/ice).", "badge": "Favorit"}, {"name": "Signature Dark Chocolate", "cat": "Non-Kopi", "price": 56000, "desc": "Cokelat pekat creamy, cocok untuk teman nongkrong & WFC.", "badge": ""}, {"name": "Lychee Tea Fresh", "cat": "Non-Kopi", "price": 52000, "desc": "Teh seduh wangi dengan buah leci utuh yang menyegarkan.", "badge": ""}, {"name": "Chicken Katsu Rice Bowl", "cat": "Makanan Utama", "price": 85000, "desc": "Nasi hangat, ayam katsu renyah, saus teriyaki/mentai & salad.", "badge": "Best Seller"}, {"name": "Nasi Goreng Spesial", "cat": "Makanan Utama", "price": 85000, "desc": "Nasi goreng bumbu rempah dengan telur mata sapi & kerupuk.", "badge": ""}];
+    const MENU = [{"name": "Big Bang Breakfast", "cat": "All Day Breakfast & Brunch", "price": 78430, "variant": "Brunch", "badge": "Best Seller", "desc": "2 telur sesuai selera, beef rasher, sosis ayam, tumis jamur & bawang, roti panggang & butter."}, {"name": "Happy Hollandaise (Eggs Benedict)", "cat": "All Day Breakfast & Brunch", "price": 78430, "variant": "Brunch", "badge": "Favorit", "desc": "Poached egg lumer, beef rasher, bayam, dan saus hollandaise di atas English muffin."}, {"name": "Waffle Rumble", "cat": "All Day Breakfast & Brunch", "price": 78430, "variant": "Brunch", "badge": "", "desc": "Waffle renyah disajikan dengan sosis, crispy beef rasher, dan hash brown."}, {"name": "BBQ Hawaiian Bagel", "cat": "All Day Breakfast & Brunch", "price": 78430, "variant": "Bagel", "badge": "", "desc": "Bagel artisan dengan double crispy beef rasher, nanas panggang, dan saus BBQ."}, {"name": "Fluffy Me (Pancake)", "cat": "All Day Breakfast & Brunch", "price": 71300, "variant": "Sweet Brunch", "badge": "Best Seller", "desc": "Pancake lembut tebal dengan irisan pisang, stroberi segar, dan sirup maple."}, {"name": "Shakshouka", "cat": "All Day Breakfast & Brunch", "price": 71300, "variant": "Brunch", "badge": "Favorit", "desc": "Rebusan tomat rempah hangat dengan poached egg disajikan bersama roti pita."}, {"name": "Scrambled Egg", "cat": "All Day Breakfast & Brunch", "price": 64170, "variant": "Brunch", "badge": "", "desc": "Scrambled egg lembut, sosis gurih, dan sepotong roti panggang hangat."}, {"name": "Steak with Avocado Chimichurri", "cat": "Pasta & Western", "price": 178250, "variant": "200gr Rib-Eye", "badge": "Signature", "desc": "Rib-eye steak 200gr panggang juicy dengan saus avocado chimichurri segar."}, {"name": "Tuscan Chicken", "cat": "Pasta & Western", "price": 121210, "variant": "Western", "badge": "Favorit", "desc": "Paha ayam boneless dengan basil, kentang, tomat, parmesan, dan saus creamy."}, {"name": "Grilled Moroccan Chicken", "cat": "Pasta & Western", "price": 121210, "variant": "Western", "badge": "", "desc": "Ayam panggang bumbu khas Maroko (jintan, paprika, kunyit, pasta tomat)."}, {"name": "Prawn Pasta with Basil", "cat": "Pasta & Western", "price": 106950, "variant": "Pasta", "badge": "Favorit", "desc": "Pasta saus tomat creamy dengan topping udang juicy dan daun basil segar."}, {"name": "Carbonara", "cat": "Pasta & Western", "price": 92690, "variant": "Pasta", "badge": "Best Seller", "desc": "Spaghetti saus krim gurih, irisan beef rasher, dan taburan keju parmesan."}, {"name": "Aglio Olio", "cat": "Pasta & Western", "price": 92690, "variant": "Pasta", "badge": "", "desc": "Pasta bawang putih, paha ayam panggang, chili flakes, dan extra virgin olive oil."}, {"name": "Grilled Salmon on Rice", "cat": "Rice Bowl & Asian", "price": 121210, "variant": "Rice Bowl", "badge": "Signature", "desc": "Salmon panggang buttery disajikan di atas nasi putih pulen."}, {"name": "Beef Basil on Rice (Thai Style)", "cat": "Rice Bowl & Asian", "price": 92690, "variant": "Rice Bowl", "badge": "Favorit", "desc": "Daging sapi cincang gurih harum daun basil khas Thailand."}, {"name": "Chicken Teriyaki", "cat": "Rice Bowl & Asian", "price": 78430, "variant": "Rice Bowl", "badge": "", "desc": "Paha ayam empuk bersaus teriyaki manis gurih dengan jahe dan nasi hangat."}, {"name": "Chicken Katsu", "cat": "Rice Bowl & Asian", "price": 78430, "variant": "Rice Bowl", "badge": "", "desc": "Ayam katsu renyah, saus katsu, daun bawang, dan wijen di atas nasi."}, {"name": "Crispy Garlic Chicken", "cat": "Rice Bowl & Asian", "price": 78430, "variant": "Rice Bowl", "badge": "", "desc": "Ayam goreng renyah beraroma bawang putih gurih dengan nasi."}, {"name": "Salt & Pepper Chicken Wings", "cat": "Salad & Bites", "price": 85560, "variant": "Sharing", "badge": "", "desc": "Sayap ayam goreng gurih lada garam dengan cabai hijau segar."}, {"name": "King Caesar Salad", "cat": "Salad & Bites", "price": 78430, "variant": "Healthy", "badge": "Favorit", "desc": "Ayam panggang, selada segar, tomat ceri, crispy beef rasher, dan crouton."}, {"name": "Croissant & Butter Jam", "cat": "European Bakery", "price": 42780, "variant": "Bakery", "badge": "Best Seller", "desc": "Artisan croissant hangat disajikan dengan mentega dan selai."}, {"name": "Bagel & Cream Cheese / Butter Jam", "cat": "European Bakery", "price": 35650, "variant": "Bakery", "badge": "", "desc": "Bagel panggang kenyal dengan cream cheese atau butter jam."}, {"name": "French Fries (Medium)", "cat": "Salad & Bites", "price": 35650, "variant": "Snack", "badge": "", "desc": "Kentang goreng renyah keemasan dengan saus pilihan."}, {"name": "Artisan Cromboloni (Strawberry / Biscoff)", "cat": "European Bakery", "price": 35000, "variant": "Display", "badge": "Best Seller", "desc": "Cromboloni flaky isi krim Strawberry Cheese atau Lotus Biscoff."}, {"name": "Chicken Mushroom Pie", "cat": "European Bakery", "price": 38000, "variant": "Display", "badge": "", "desc": "Pie gurih ala Eropa berisi ayam dan jamur creamy."}, {"name": "Biscoff Freakshake Frappe", "cat": "Coffee & Frappe", "price": 30000, "variant": "Ice Blended", "badge": "Best Seller", "desc": "Frappe lembut kaya rasa karamel biskuit Lotus Biscoff."}, {"name": "Salted Caramel Frappuccino", "cat": "Coffee & Frappe", "price": 30000, "variant": "Ice Blended", "badge": "Favorit", "desc": "Kopi blended creamy dengan saus salted caramel."}, {"name": "Chocolate Blast / Choco Strawberry Frappe", "cat": "Coffee & Frappe", "price": 30000, "variant": "Ice Blended", "badge": "", "desc": "Minuman cokelat dingin blended pekat dengan pilihan stroberi."}, {"name": "Hazelnut / Cappuccino / Mochaccino Frappe", "cat": "Coffee & Frappe", "price": 30000, "variant": "Ice Blended", "badge": "", "desc": "Pilihan kopi frappe dingin yang creamy dan manis seimbang."}, {"name": "Energetic Vitamin Fresh Juice", "cat": "Coffee & Frappe", "price": 30000, "variant": "Healthy", "badge": "", "desc": "Jus buah segar dingin kaya vitamin tanpa pengawet."}, {"name": "Artisan Latte / Cappuccino / Americano", "cat": "Coffee & Frappe", "price": 35000, "variant": "Hot / Ice", "badge": "", "desc": "Pilihan espresso-based kopi artisan pendamping brunch."}];
 
     const cart = new Map();
     let activeCat = 'Semua';
     let query = '';
+    let onlyBest = false;
+    let onlyBudget = false;
 
     const fmtRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
     const esc = (s) => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
     const cats = ['Semua', ...new Set(MENU.map(m => m.cat))];
+    const catCounts = { Semua: MENU.length };
+    for (const m of MENU) catCounts[m.cat] = (catCounts[m.cat] || 0) + 1;
+
     const catTabsEl = document.getElementById('catTabs');
     const menuListEl = document.getElementById('menuList');
 
     function renderTabs() {
       catTabsEl.innerHTML = cats.map(c =>
-        `<button class="cat-tab ${c === activeCat ? 'active' : ''}" data-cat="${esc(c)}" type="button">${esc(c)}</button>`
+        `<button class="cat-tab ${c === activeCat ? 'active' : ''}" data-cat="${esc(c)}" type="button">${esc(c)}<span class="cnt">(${catCounts[c] || 0})</span></button>`
       ).join('');
       catTabsEl.querySelectorAll('.cat-tab').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -346,11 +380,14 @@
       const q = query.trim().toLowerCase();
       const filtered = MENU.filter(item => {
         if (activeCat !== 'Semua' && item.cat !== activeCat) return false;
-        if (q && !`${item.name} ${item.desc} ${item.cat}`.toLowerCase().includes(q)) return false;
+        if (onlyBest && !item.badge) return false;
+        if (onlyBudget && Number(item.price || 0) > 35000) return false;
+        if (q && !`${item.name} ${item.desc} ${item.cat} ${item.variant || ''}`.toLowerCase().includes(q)) return false;
         return true;
       });
+      document.getElementById('menuStats').textContent = `${filtered.length} / ${MENU.length} menu`;
       if (!filtered.length) {
-        menuListEl.innerHTML = '<div style="text-align:center;padding:32px;color:#6E6259;font-size:13px;">Menu tidak ditemukan. Coba kata kunci lain.</div>';
+        menuListEl.innerHTML = '<div style="text-align:center;padding:32px;color:#6E6259;font-size:13px;">Menu tidak ditemukan. Coba kata kunci atau matikan filter lain.</div>';
         return;
       }
       const grouped = new Map();
@@ -360,7 +397,7 @@
       }
       let out = '';
       for (const [cat, list] of grouped.entries()) {
-        out += `<h2 class="sec-title">${esc(cat)}</h2>`;
+        out += `<div class="sec-head"><h2 class="sec-title">${esc(cat)}</h2><span class="sec-cnt">${list.length} menu</span></div>`;
         for (const it of list) {
           const qty = cart.get(it.name) || 0;
           const ctrl = qty === 0
@@ -372,6 +409,7 @@
                 <div class="item-top">
                   <span class="item-name">${esc(it.name)}</span>
                   ${it.badge ? `<span class="item-badge">${esc(it.badge)}</span>` : ''}
+                  ${it.variant ? `<span class="item-var">${esc(it.variant)}</span>` : ''}
                 </div>
                 <div class="item-desc">${esc(it.desc)}</div>
                 <div class="item-price">${fmtRp(it.price)}</div>
@@ -422,6 +460,16 @@
 
     document.getElementById('menuSearch').addEventListener('input', (e) => {
       query = e.target.value;
+      renderMenu();
+    });
+    document.getElementById('qfBest').addEventListener('click', (e) => {
+      onlyBest = !onlyBest;
+      e.currentTarget.classList.toggle('active', onlyBest);
+      renderMenu();
+    });
+    document.getElementById('qfBudget').addEventListener('click', (e) => {
+      onlyBudget = !onlyBudget;
+      e.currentTarget.classList.toggle('active', onlyBudget);
       renderMenu();
     });
     document.getElementById('cartBar').addEventListener('click', openOrderModal);
